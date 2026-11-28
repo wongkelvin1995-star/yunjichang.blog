@@ -1,6 +1,9 @@
 {
   "name": "yunjichang.blog",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "main": "index.js",
   "type": "module",
   "scripts": {
