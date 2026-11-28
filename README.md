@@ -1,35 +1,49 @@
-# 云机场 (yunjichang.blog) · Cloud ONE ULTIMATE
+# 云机场（yunjichang.blog）｜Cloud Network Insights
 
-基于 **Astro + TypeScript** 静态生成的云端网络服务研究与 18 家品牌历史档案平台。
+**云机场（Cloud Network Insights）** 全面收录 34 家机场品牌与 491 条历史套餐报价记录，围绕全球网络资源、品牌核心优势、节点地区、套餐价格、年付折月成本、流量配置及应用场景进行多维度研究，为不同预算与网络使用需求的用户提供客观的选购参考。
 
-## 目录结构
+## 核心内容
 
-- `src/data/brands.json`：由 `scripts/import-md.ts` 从 18 份品牌 MD 与 `00_资料索引与排名说明.md` 解析生成的结构化数据（18 品牌 / 168 条历史记录）。
-- `src/lib/cost.ts`：成本计算模型（月均成本、理论每 GB、未四舍五入排序）与月度流量估算公式。
-- `src/pages/`：首页、18 家品牌详情页 (`/brands/<slug>/`)、168 条套餐对比页 (`/plans/`)、全球节点 (`/regions/`)、网络研究 (`/research/*`)、应用场景 (`/scenarios/*`)、流量估算计算器 (`/tools/data-estimator/`) 及治理页面。
-- `scripts/`：数据导入、数据校验 (`validate-data.ts`)、SEO 校验 (`validate-seo.ts`)、死链与 AFF 属性检查 (`check-links.ts`) 及 IndexNow 提交脚本 (`indexnow.ts`)。
-- `tests/cost.test.ts`：成本公式、流量估算及 AFF 完整性单元测试。
+- **34 家品牌探索中心**：统一按 `01–34` 唯一序号展示 34 家机场品牌，提供品牌定位、核心优势、最低年付折月参考、历史优惠码及 12 项深度档案解析。
+- **套餐价格与成本对比**：汇总 491 条历史套餐记录，支持按付款周期（月付 / 季付 / 半年付 / 年付 / 一次性）、月度流量额度、折合月费与理论每 GB 成本横向筛选对比。
+- **全球节点与网络研究**：梳理各品牌公开节点地区、传输线路架构、流媒体与 AI 工具使用条件、客户端兼容性及购买前服务条款核验要点。
+- **实用决策工具**：内置月度流量估算计算器、本地品牌收藏与套餐对比清单，辅助用户匹配合适的流量档位与订阅周期。
 
-## 常用命令
+## 收录机场名单（34家）
 
-```bash
-npm install
-npm run import:md      # 重新解析 18 份 MD 档案到 src/data/brands.json
-npm run test           # 运行 Vitest 单元测试
-npm run build          # 构建静态站点到 dist/
-npm run validate:data  # 校验 18 品牌、168 条记录与 AFF 完整性
-npm run validate:seo   # 校验 dist/ HTML 的 Title/H1/canonical/noindex/sitemap 一致性
-npm run check:links    # 检查 dist/ 全站内部链接与 AFF rel 属性
-npm run verify:all     # 一键执行全部校验、测试与构建
-```
-
-## 部署与上线后操作（站长执行）
-
-1. **静态托管：** 将 `npm run build` 生成的 `dist/` 目录部署至 Cloudflare Pages、Vercel、Netlify 或 Nginx/OSS，并配置 HTTPS 与 `www` → 根域名的 301 重定向；确保 404 请求返回 `dist/404.html`（HTTP 404）。
-2. **Bing Webmaster Tools：**
-   - 若尚未验证域名，请在 Bing Webmaster Tools 获取 `BingSiteAuth.xml` 或 DNS TXT 记录完成验证（本项目未预置验证文件）。
-   - 提交 `https://yunjichang.blog/sitemap.xml`。
-   - 使用 URL Inspection 与 Site Scan 检查重点页面抓取与索引状态。
-3. **IndexNow 推送：**
-   - 生成 key 文件并部署至 `https://yunjichang.blog/<key>.txt`。
-   - 先执行 `npm run indexnow`（dry-run），确认无误后设置环境变量 `INDEXNOW_KEY` 与 `INDEXNOW_KEY_LOCATION`，运行 `npx tsx scripts/indexnow.ts --submit`。
+| 序号 | 机场名称 | 英文 / 别名 | 品牌档案 |
+| :---: | --- | --- | --- |
+| 01 | 灵动云 | Lingdong Cloud | [/brands/lingdong/](https://yunjichang.blog/brands/lingdong/) |
+| 02 | 暮光加速 | Twilight | [/brands/twilight/](https://yunjichang.blog/brands/twilight/) |
+| 03 | 微风网络 | Breezenet | [/brands/breezenet/](https://yunjichang.blog/brands/breezenet/) |
+| 04 | 飞猫云 | FlyCat | [/brands/flycat/](https://yunjichang.blog/brands/flycat/) |
+| 05 | 大佬云 | Dalao Cloud | [/brands/dalaoyun/](https://yunjichang.blog/brands/dalaoyun/) |
+| 06 | 飞V | FLYV | [/brands/flyv/](https://yunjichang.blog/brands/flyv/) |
+| 07 | 浪网 | WaveNet | [/brands/wavenet/](https://yunjichang.blog/brands/wavenet/) |
+| 08 | 隐形人 | Invisible | [/brands/invisible/](https://yunjichang.blog/brands/invisible/) |
+| 09 | 梯子云 | LadderCloud | [/brands/laddercloud/](https://yunjichang.blog/brands/laddercloud/) |
+| 10 | 无忧 | 无忧连接 | [/brands/worryfree/](https://yunjichang.blog/brands/worryfree/) |
+| 11 | 飞为（Firefly） | Firefly | [/brands/firefly/](https://yunjichang.blog/brands/firefly/) |
+| 12 | 全球云 | GlobalCloud | [/brands/globalcloud/](https://yunjichang.blog/brands/globalcloud/) |
+| 13 | 灵猫 | Civet | [/brands/civet/](https://yunjichang.blog/brands/civet/) |
+| 14 | 闪跃 | FlashLeap | [/brands/flashleap/](https://yunjichang.blog/brands/flashleap/) |
+| 15 | 跨界 | 跨界云 | [/brands/kuajie/](https://yunjichang.blog/brands/kuajie/) |
+| 16 | Sogo云 | Sogo | [/brands/sogo/](https://yunjichang.blog/brands/sogo/) |
+| 17 | U1S1（有一说一） | U1S1 | [/brands/u1s1/](https://yunjichang.blog/brands/u1s1/) |
+| 18 | 唯兔云（V2云） | V2云 | [/brands/v2yun/](https://yunjichang.blog/brands/v2yun/) |
+| 19 | 星岛梦 | StarDream | [/brands/xingdaomeng/](https://yunjichang.blog/brands/xingdaomeng/) |
+| 20 | 光速云 | LightSpeed | [/brands/guangsuyun/](https://yunjichang.blog/brands/guangsuyun/) |
+| 21 | 极连云 | — | [/brands/jilianyun/](https://yunjichang.blog/brands/jilianyun/) |
+| 22 | 光年梯 | — | [/brands/guangnianti/](https://yunjichang.blog/brands/guangnianti/) |
+| 23 | 宇宙云 | YuZhou | [/brands/yuzhouyun/](https://yunjichang.blog/brands/yuzhouyun/) |
+| 24 | 二猫云 | 2mao | [/brands/ermaoyun/](https://yunjichang.blog/brands/ermaoyun/) |
+| 25 | 一翻云 | 1fly | [/brands/yifanyun/](https://yunjichang.blog/brands/yifanyun/) |
+| 26 | 边缘节点 | EdgeNova | [/brands/edgenova/](https://yunjichang.blog/brands/edgenova/) |
+| 27 | 可信云 | Kosing | [/brands/kosing/](https://yunjichang.blog/brands/kosing/) |
+| 28 | 速界 | SuJie | [/brands/speedworld/](https://yunjichang.blog/brands/speedworld/) |
+| 29 | 快狸 | KuaiLi | [/brands/kuaili/](https://yunjichang.blog/brands/kuaili/) |
+| 30 | 榴莲云 | — | [/brands/liulianyun/](https://yunjichang.blog/brands/liulianyun/) |
+| 31 | 闪电云 | 闪电鼠 | [/brands/shandianyun/](https://yunjichang.blog/brands/shandianyun/) |
+| 32 | 环球云 | 环球梯 | [/brands/huanqiuyun/](https://yunjichang.blog/brands/huanqiuyun/) |
+| 33 | 神行云 | 神行加速 | [/brands/shenxingyun/](https://yunjichang.blog/brands/shenxingyun/) |
+| 34 | 云界云 | 云界线 | [/brands/yunjieyun/](https://yunjichang.blog/brands/yunjieyun/) |
