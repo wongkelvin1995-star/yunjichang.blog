@@ -1,0 +1,40 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="云机场订阅成本分析：月付、年付与每GB价格 - 云机场"
+  h1="云机场订阅成本分析：月付、年付与每GB价格"
+  description="解释整期实付价、折合月费与理论每GB成本的计算公式，结合历史案例拆解年付低价与预付风险。"
+  canonicalPath="/research/subscription-cost/"
+  categoryLabel="网络研究"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络研究', url: '/research/' },
+    { name: '订阅成本分析', url: '/research/subscription-cost/' },
+  ]}
+  relatedUrls={['/plans/', '/research/data-allowance/', '/research/service-terms/']}
+>
+  <h2>年付折合每月 8 元，为什么并不是每月支付 8 元？</h2>
+  <p>
+    在订阅套餐对比中，“折合月费”只是把整期价格平均摊销到每个月（<code>整期价格 ÷ 周期月数</code>），方便不同周期的套餐放在同一尺度下参考。例如某品牌年付轻量套餐历史记录为 ¥96/年（折合 ¥8.00/月），但用户下单时仍需<strong>一次性预付 ¥96</strong>，而不是按月扣费 ¥8。
+  </p>
+
+  <h2>本站统一成本计算公式</h2>
+  <ul>
+    <li><strong>月均成本：</strong><code>整期实付价格 ÷ 周期月数</code>（月付=1，季付=3，半年付=6，年付=12，两年付=24）。</li>
+    <li><strong>周期重置型套餐理论每 GB：</strong><code>整期价格 ÷ (每月额度 × 周期月数)</code>。</li>
+    <li><strong>整期总流量 / 一次性包理论每 GB：</strong><code>整期价格 ÷ 整期总流量</code>；一次性流量包不计算“折合月费”。</li>
+    <li><strong>冲突或口径不明记录：</strong>若不同来源对流量是否每月重置存在矛盾，本站标记为“不计算（口径不明）”，默认排除出自动低价排序。</li>
+  </ul>
+
+  <h2>实际每 GB 成本为什么往往高于“理论单价”？</h2>
+  <p>
+    理论每 GB 价格建立在“100% 精准用完当期全部额度”且“全节点 1.0× 倍率”的假设之上。如果某用户每月实际只使用 150GB 套餐中的 50GB，其<strong>实际每 GB 成本会直接翻为理论值的 3 倍</strong>。因此，盲目为了压低“每 GB 单价”而购买远超自身需求的超大流量包，反而会推高实际支出。
+  </p>
+
+  <h2>长周期预付的财务与条款风险</h2>
+  <p>
+    季付、半年付或年付通常能降低单月摊销成本，但同时放大了预付风险：一旦出现线路不符合本地网络、服务条款变更、或无法按比例退款的情况，剩余周期费用可能成为沉没成本。建议先通过 <a href="/tools/data-estimator/">流量估算计算器</a> 确认用量，再以月付验证后决定是否升级长周期。
+  </p>
+</ArticleLayout>

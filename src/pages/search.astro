@@ -1,0 +1,132 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout
+  title="站内搜索 - 云机场"
+  description="检索云机场34家品牌档案、别名、套餐研究与网络知识专题。"
+  canonicalPath="/search/"
+  noindex={true}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '站内搜索', url: '/search/' },
+  ]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">站内搜索</span>
+      </nav>
+
+      <h1>站内搜索</h1>
+      <p class="section-desc" style="margin-bottom: 20px;">
+        基于构建时生成的全站索引检索 34 家品牌名称、别名与专题文章。本页设置 <code>noindex</code>，不参与搜索引擎收录。
+      </p>
+
+      <div class="card">
+        <div class="search-page-row">
+          <label for="page-search-input" class="sr-only">输入搜索关键词</label>
+          <input
+            id="page-search-input"
+            type="search"
+            placeholder="输入品牌名、别名或专题关键词（如：灵动云、V2云、年付、流量）..."
+          />
+          <button type="button" id="page-search-clear" class="btn btn-secondary btn-sm">清空</button>
+        </div>
+        <div id="page-search-status" class="search-page-status" aria-live="polite"></div>
+        <div id="page-search-list" class="search-page-list"></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('page-search-input');
+    const clearBtn = document.getElementById('page-search-clear');
+    const statusEl = document.getElementById('page-search-status');
+    const listEl = document.getElementById('page-search-list');
+    let cache = null;
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    async function load() {
+      if (cache) return cache;
+      try {
+        const res = await fetch('/search-index.json');
+        cache = res.ok ? await res.json() : [];
+      } catch (e) {
+        cache = [];
+      }
+      return cache;
+    }
+
+    async function runSearch() {
+      const items = await load();
+      const q = (input.value || '').trim().toLowerCase();
+      const matched = q
+        ? items.filter((it) =>
+            `${it.title} ${(it.aliases || []).join(' ')} ${it.summary} ${it.category}`
+              .toLowerCase()
+              .includes(q)
+          )
+        : items;
+
+      statusEl.textContent = q ? `找到 ${matched.length} 条结果` : `共索引 ${items.length} 条站内条目`;
+      if (matched.length === 0) {
+        listEl.innerHTML = '<div class="notice-box">未找到匹配结果，请更换关键词。</div>';
+        return;
+      }
+
+      listEl.innerHTML = matched
+        .map(
+          (it) => `<a href="${esc(it.url)}" class="search-result-item">
+            <div class="search-result-top">
+              <strong>${esc(it.title)}</strong>
+              <span class="badge badge-blue">${esc(it.category)}</span>
+            </div>
+            <div class="search-result-desc">${esc(it.summary)}</div>
+          </a>`
+        )
+        .join('');
+    }
+
+    input.addEventListener('input', runSearch);
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      runSearch();
+      input.focus();
+    });
+    runSearch();
+  })();
+</script>
+
+<style>
+  .search-page-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .search-page-row input {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    font-size: 0.96rem;
+  }
+  .search-page-status {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+  .search-page-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import ArticleLayout from '../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="隐私政策 - 云机场"
+  h1="隐私政策"
+  description="说明云机场（yunjichang.blog）静态站点的数据处理行为：不设服务器账户注册，本地收藏与对比记录仅保存在浏览器 localStorage。"
+  canonicalPath="/privacy/"
+  categoryLabel="隐私政策"
+  updatedAt="2026-11-28"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '隐私政策', url: '/privacy/' },
+  ]}
+  relatedUrls={['/terms/', '/disclosure/', '/account/']}
+>
+  <h2>1. 数据收集边界</h2>
+  <p>
+    云机场（yunjichang.blog）为纯静态生成的信息研究网站，<strong>不提供用户注册、密码登录或云端个人账户同步功能</strong>，也不会通过表单收集您的姓名、手机号、邮箱或支付信息。
+  </p>
+
+  <h2>2. 浏览器本地存储（localStorage）</h2>
+  <p>
+    当您在品牌档案页点击“收藏到本地清单”或在套餐对比页加入对比项时，相关品牌 ID 与套餐 ID 仅保存在您当前设备浏览器的 <code>localStorage</code>（键名：<code>yjc_favorite_brands</code>、<code>yjc_compare_plans</code>）中，不会上传至任何远程服务器。您可以随时在 <a href="/account/">本地收藏与对比页</a> 一键清空。
+  </p>
+
+  <h2>3. 第三方外链说明</h2>
+  <p>
+    当您点击品牌档案中的推广入口前往第三方服务商网站时，您的访问及后续行为将受该第三方网站的隐私政策与 Cookie 规则约束，本站无法控制亦不获取您在第三方站点的账户或交易数据。
+  </p>
+</ArticleLayout>

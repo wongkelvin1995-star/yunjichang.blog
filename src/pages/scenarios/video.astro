@@ -1,0 +1,71 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="高清视频的网络需求：带宽、容量与设备选择 - 云机场"
+  h1="高清视频的网络需求：带宽、容量与设备选择"
+  description="基于码率估算1080p、4K与8K视频的每小时及月度流量消耗，梳理视频播放对带宽与稳定性的要求。"
+  canonicalPath="/scenarios/video/"
+  categoryLabel="应用场景"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '应用场景', url: '/scenarios/' },
+    { name: '高清视频网络需求', url: '/scenarios/video/' },
+  ]}
+  relatedUrls={['/tools/data-estimator/', '/research/data-allowance/', '/plans/']}
+>
+  <h2>4K 视频流量怎么算？从码率到月用量</h2>
+  <p>
+    高清视频与直播是个人订阅中最容易快速耗尽月度额度的场景。视频的实际耗流取决于平台编码格式（H.264 / VP9 / AV1）与动态码率，以下为常见估算参考（实际数值因平台与片源而异）：
+  </p>
+
+  <div class="table-wrap" style="margin-bottom: 18px;">
+    <table>
+      <thead>
+        <tr>
+          <th>清晰度</th>
+          <th>常见参考码率</th>
+          <th>估算每小时耗流</th>
+          <th>每日 2 小时 × 30 天估算</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>720p 标清/高清</td>
+          <td>2.5 – 4 Mbps</td>
+          <td class="num">约 1.1 – 1.8 GB/小时</td>
+          <td class="num">约 66 – 108 GB/月</td>
+        </tr>
+        <tr>
+          <td>1080p 全高清</td>
+          <td>4 – 8 Mbps</td>
+          <td class="num">约 1.8 – 3.6 GB/小时</td>
+          <td class="num">约 108 – 216 GB/月</td>
+        </tr>
+        <tr>
+          <td>4K 超高清</td>
+          <td>15 – 35 Mbps</td>
+          <td class="num">约 6.8 – 15.8 GB/小时</td>
+          <td class="num">约 408 – 948 GB/月</td>
+        </tr>
+        <tr>
+          <td>8K 极清</td>
+          <td>50 – 80+ Mbps</td>
+          <td class="num">约 22.5 – 36+ GB/小时</td>
+          <td class="num">约 1350 – 2160+ GB/月</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>视频场景的选购核对要点</h2>
+  <ul>
+    <li><strong>晚高峰持续吞吐量：</strong>观看 4K 视频需要稳定的 25–40 Mbps 持续下行带宽（而非瞬时峰值），晚高峰时段若出现高丢包会导致播放器自动降画质或频繁缓冲。</li>
+    <li><strong>警惕流量倍率叠加：</strong>如果某些流媒体节点设置 2× 倍率，观看 1 小时约 8GB 的 4K 视频将扣除 16GB 账户流量。</li>
+    <li><strong>流媒体解锁不作保证：</strong>Netflix、Disney+ 等平台的片库开放取决于出口 IP 识别与账号归属地，历史资料未进行播放验证，不可假定必然解锁特定地区片库。</li>
+  </ul>
+  <p>
+    建议前往 <a href="/tools/data-estimator/">流量估算计算器</a> 输入自己的每日观看时长，再对比 <a href="/plans/">168条套餐记录</a> 中的高容量月付方案。
+  </p>
+</ArticleLayout>

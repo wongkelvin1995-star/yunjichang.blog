@@ -1,0 +1,41 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="云机场多设备使用：客户端与兼容性核验指南 - 云机场"
+  h1="云机场多设备使用：客户端与兼容性核验指南"
+  description="梳理Windows、macOS、Android、iOS官方客户端与Clash、Shadowrocket等第三方订阅兼容性的核验清单。"
+  canonicalPath="/research/device-compatibility/"
+  categoryLabel="网络研究"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络研究', url: '/research/' },
+    { name: '设备与客户端兼容', url: '/research/device-compatibility/' },
+  ]}
+  relatedUrls={['/research/service-terms/', '/scenarios/work-study/', '/brands/']}
+>
+  <h2>购买前如何核对设备限制和订阅兼容性？</h2>
+  <p>
+    许多用户在付款后才发现所购套餐仅支持专用客户端、不支持第三方订阅导入，或者对同时在线设备数有严格限制。由于不同品牌的客户端策略差异显著，购买前应逐项完成兼容性核验。
+  </p>
+
+  <h2>一、区分“专用客户端”与“第三方通用订阅”</h2>
+  <ul>
+    <li><strong>专用客户端：</strong>部分服务商提供自研桌面与移动端应用，内置节点列表与登录鉴权。下载前需核对官方发布渠道与文件签名，避免第三方重打包风险。</li>
+    <li><strong>第三方通用订阅：</strong>支持将订阅链接导入 Clash 系、Shadowrocket、Stash 等常见代理客户端。但需注意：<strong>存在官方客户端不等于必然开放通用订阅</strong>；例如灵动云关于 Clash 及第三方订阅的最新服务安排，均需在购买前通过其官方客服渠道咨询，不以旧版历史门槛为准。</li>
+  </ul>
+
+  <h2>二、理清四种不同的“设备限制”概念</h2>
+  <ol>
+    <li><strong>允许安装的设备总数：</strong>账号最多可登录或绑定多少台终端。</li>
+    <li><strong>同时在线设备数 / 并发 IP 数：</strong>同一时刻允许多少个不同公网 IP 或终端同时发起连接。</li>
+    <li><strong>单人多端 vs 多人共享：</strong>即便外部资料写“不限设备”，服务条款通常仍禁止账号转售、公开分享或多人商用。</li>
+    <li><strong>路由器 / 软路由部署：</strong>在局域网网关统一转发通常占用单一出口 IP，但仍需确认服务商是否允许网关级持续大流量连接。</li>
+  </ol>
+
+  <h2>三、多平台核验清单</h2>
+  <p>
+    在下单前，建议向当前品牌面板或客服核对以下四项：① 是否支持 Windows / macOS / Android / iOS 当前系统版本；② iOS 端分发方式（App Store 外区账号或企业签名）；③ 订阅格式与内核版本要求（如 Clash Meta / Mihomo 内核）；④ 订阅链接属于敏感凭证，切勿在公开工单或群聊中明文发送。
+  </p>
+</ArticleLayout>

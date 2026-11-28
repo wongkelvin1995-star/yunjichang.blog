@@ -1,0 +1,36 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="AI工具的网络需求：云机场选择与地区限制 - 云机场"
+  h1="AI工具的网络需求：云机场选择与地区限制"
+  description="说明ChatGPT、Claude、Gemini等AI工具的网络连通性与平台地区/账号政策差异，不承诺节点可用。"
+  canonicalPath="/scenarios/ai/"
+  categoryLabel="应用场景"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '应用场景', url: '/scenarios/' },
+    { name: 'AI 工具网络需求', url: '/scenarios/ai/' },
+  ]}
+  relatedUrls={['/regions/', '/tools/data-estimator/', '/research/network-quality/']}
+>
+  <h2>AI 工具访问条件与网络连接不能画等号</h2>
+  <p>
+    在使用 ChatGPT、Claude、Gemini 等海外 AI 平台时，许多用户误以为“只要能连上代理节点就能稳定使用”。实际上，AI 服务的可用性同时受<strong>出口 IP 地区政策</strong>、<strong>IP 声誉风控</strong>、<strong>连接稳定性</strong>与<strong>个人账号资格</strong>四重因素约束，任何历史资料都不能承诺某个品牌长期可用。
+  </p>
+
+  <h2>AI 办公与编程场景的关键网络特征</h2>
+  <ul>
+    <li><strong>流量消耗相对可控：</strong>纯文本对话、代码补全（IDE 插件）与网页检索的流量消耗较低（通常约 0.05–0.2GB/小时）；但若频繁上传高清图片、视频素材或进行长时间语音交互，用量会明显上升。</li>
+    <li><strong>对地区与 IP 稳定性更敏感：</strong>部分 AI 平台对特定地区（如香港）不开放服务，或对频繁跳变、多人高并发共享的出口 IP 触发验证码或风控拦截。</li>
+    <li><strong>长连接与低抖动要求：</strong>流式输出（SSE）与 API 调试要求连接保持稳定，晚高峰频繁断流会导致生成中断或上下文重传失败。</li>
+  </ul>
+
+  <h2>选购与使用建议</h2>
+  <ol>
+    <li>优先确认所选服务是否包含自身账号合规地区所需的节点（如新加坡、日本、美国或欧洲等），并结合 <a href="/regions/">全球节点研究</a> 核对地区限制。</li>
+    <li>先以月付小额套餐验证本地网络到目标节点的长连接稳定性，再决定是否长期使用。</li>
+    <li>严格遵守对应 AI 平台的服务条款与所在地法律法规。</li>
+  </ol>
+</ArticleLayout>

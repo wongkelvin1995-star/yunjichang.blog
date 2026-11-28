@@ -1,0 +1,48 @@
+---
+import ArticleLayout from '../components/ArticleLayout.astro';
+import { getCatalogMeta } from '../data/catalog';
+
+const meta = getCatalogMeta();
+---
+
+<ArticleLayout
+  title="云机场资料来源、品牌展示与评估方法 - 云机场"
+  h1="云机场资料来源、品牌展示与评估方法"
+  description="完整披露34家机场历史价格记录的整理方法、编辑展示顺序说明、证据等级划分及局限性。"
+  canonicalPath="/methodology/"
+  categoryLabel="透明与方法"
+  updatedAt="2026-11-28"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '资料与评估方法', url: '/methodology/' },
+  ]}
+  relatedUrls={['/disclosure/', '/plans/', '/research/subscription-cost/']}
+>
+  <h2>34 家机场历史价格记录的整理方法及局限</h2>
+  <p>
+    云机场（yunjichang.blog）目前收录 <strong>{meta.totalBrands}</strong> 家品牌档案与 <strong>{meta.totalPlans}</strong> 条历史价格记录（母档更新日：{meta.researchDate}）。这 {meta.totalPlans} 条记录包含同一套餐的多周期版本、历史修订版以及不同来源之间的口径冲突，<strong>不等于 {meta.totalPlans} 款当前在售套餐</strong>。
+  </p>
+
+  <h2>一、品牌展示顺序披露</h2>
+  <p>
+    本站品牌目录与首页的排列顺序为编辑编排（01–34 唯一序号，飞V为第6位、浪网为第7位），<strong>并非第三方速度测试、延迟排名或可靠性排行榜</strong>。我们不制作虚构星级评分、用户满意度或“官方认证”徽章。
+  </p>
+
+  <h2>二、四种证据状态定义</h2>
+  <ul>
+    <li><strong>历史公开记录：</strong>来自 2026 年 10 月至 11 月公开资料库或第三方导航汇总的历史价格与规格，未经商家当期后台结算页确认。</li>
+    <li><strong>资料冲突：</strong>不同公开来源对同一套餐的金额、有效期或重置口径（例如“全年总量”与“每月刷新”）给出矛盾描述。此类记录在计算表默认排除出自动低价排序，并保留原文备注。</li>
+    <li><strong>来源未提供：</strong>公开资料未披露该项条款（如退款政策、现行支付方式、同时在线设备数），本站不填 0、不作肯定筛选、不自行推断。</li>
+    <li><strong>方法说明：</strong>用于指导用户自行复现测速、核对兼容性的通用研究方法，不代表对特定品牌的实测结论。</li>
+  </ul>
+
+  <h2>三、入口访问观察的局限</h2>
+  <p>
+    在 2026-11-27 的资料检索中，所有品牌入口均未进行付费下单、试券或登录后台操作；部分入口返回“线路检测”或访问异常。我们如实记录访问观察，但<strong>不将入口加载异常直接等同于商家停运，也不将线路检测页等同于服务可用</strong>。
+  </p>
+
+  <h2>四、成本计算口径</h2>
+  <p>
+    月均成本 = 整期实付价格 ÷ 周期月数；按月重置套餐理论每 GB = 整期价格 ÷ (月额度 × 周期月数)；整期总量或一次性包理论每 GB = 整期价格 ÷ 总额度；一次性包不显示折合月费。排序使用未四舍五入的原始数值，界面展示再做四舍五入。
+  </p>
+</ArticleLayout>

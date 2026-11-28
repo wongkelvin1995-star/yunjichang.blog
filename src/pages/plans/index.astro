@@ -1,0 +1,471 @@
+---
+import Layout from '../../components/Layout.astro';
+import { getAllPlans, getCatalogMeta } from '../../data/catalog';
+import { calculatePlanCost, compareByUnroundedCost } from '../../lib/cost';
+
+const meta = getCatalogMeta();
+const plans = getAllPlans().map((p) => ({
+  ...p,
+  metrics: calculatePlanCost(p),
+}));
+
+// Sort default by unrounded costPerGBRaw ascending (nulls last)
+const sortedPlans = [...plans].sort((a, b) =>
+  compareByUnroundedCost(a.metrics.costPerGBRaw, b.metrics.costPerGBRaw, true)
+);
+
+const clientPlans = sortedPlans.map((p) => ({
+  id: p.id,
+  brandId: p.brandId,
+  brandName: p.brandName,
+  brandSlug: p.brandSlug,
+  name: p.name,
+  rawPrice: p.rawPrice,
+  periodPrice: p.periodPrice,
+  billingCycle: p.billingCycle,
+  rawAllowance: p.rawAllowance,
+  allowanceGB: p.allowanceGB,
+  resetMode: p.resetMode,
+  isConflict: p.isConflict,
+  conflictNote: p.conflictNote,
+  monthlyCostDisplay: p.metrics.monthlyCostDisplay,
+  monthlyCostRaw: p.metrics.monthlyCostRaw,
+  costPerGBDisplay: p.metrics.costPerGBDisplay,
+  costPerGBRaw: p.metrics.costPerGBRaw,
+  researchDate: p.researchDate,
+  evidenceStatus: p.evidenceStatus,
+}));
+---
+
+<Layout
+  title="云机场套餐对比：价格、付款周期与流量容量 - 云机场"
+  description="汇总34家云机场491条历史套餐价格记录，支持按付款周期、预算上限、流量额度筛选，并支持最多3个同口径套餐横向对比。"
+  canonicalPath="/plans/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐对比', url: '/plans/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">套餐对比</span>
+      </nav>
+
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">491条历史记录对比</span>
+          <h1>云机场套餐对比：价格、付款周期与流量容量</h1>
+          <p class="section-desc">
+            共收录 <strong>{meta.totalBrands}</strong> 家品牌、<strong>{meta.totalPlans}</strong> 条公开历史价格记录（含历史版本与口径冲突项，不等于当前在售套餐数）。默认排除存在口径冲突的记录，可勾选开关查看。
+          </p>
+        </div>
+        <a href="/research/subscription-cost/" class="btn btn-secondary btn-sm">查看成本计算公式 →</a>
+      </div>
+
+      <!-- Comparison Tray (up to 3 items) -->
+      <section id="compare-tray" class="card compare-tray" aria-live="polite" style="margin-bottom: 24px;">
+        <div class="compare-tray-head">
+          <div>
+            <strong>横向对比栏（最多 3 项）：</strong>
+            <span id="compare-count">已选 0 / 3</span>
+          </div>
+          <button type="button" id="clear-compare-btn" class="btn btn-ghost btn-sm">清空对比</button>
+        </div>
+        <div id="compare-cards" class="grid grid-3" style="margin-top: 12px;">
+          <p class="compare-empty">在下方表格点击“加入对比”，最多选择 3 个套餐进行同口径比较。</p>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="plans-filter-grid">
+          <div class="control-group">
+            <label for="plan-cycle">付款周期</label>
+            <select id="plan-cycle">
+              <option value="ALL">全部周期</option>
+              <option value="月付">月付</option>
+              <option value="季付">季付</option>
+              <option value="半年付">半年付</option>
+              <option value="年付">年付</option>
+              <option value="两年付">两年付</option>
+              <option value="一次性">一次性流量包</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="plan-budget">整期预算上限 (¥)</label>
+            <input id="plan-budget" type="number" min="0" step="10" placeholder="如：100" />
+          </div>
+          <div class="control-group">
+            <label for="plan-min-gb">最低标注额度 (GB)</label>
+            <input id="plan-min-gb" type="number" min="0" step="50" placeholder="如：200" />
+          </div>
+          <div class="control-group">
+            <label for="plan-sort">排序方式</label>
+            <select id="plan-sort">
+              <option value="pergb-asc">理论每GB 从低到高</option>
+              <option value="price-asc">整期实付价 从低到高</option>
+              <option value="monthly-asc">折合月均 从低到高</option>
+            </select>
+          </div>
+          <div class="control-group checkbox-group">
+            <label class="checkbox-label">
+              <input id="include-conflicts" type="checkbox" />
+              <span>显示含口径冲突/历史差异项</span>
+            </label>
+          </div>
+          <div class="control-group">
+            <button type="button" id="reset-plan-filters" class="btn btn-secondary btn-sm">重置筛选</button>
+          </div>
+        </div>
+        <div id="plan-filter-count" class="filter-status" aria-live="polite"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>付款周期</th>
+              <th>整期实付参考</th>
+              <th>标注额度</th>
+              <th>折合月均</th>
+              <th>理论每GB</th>
+              <th>状态 / 基准日</th>
+            </tr>
+          </thead>
+          <tbody id="plans-tbody">
+            {sortedPlans.map((p) => (
+              <tr data-plan-id={p.id}>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm compare-toggle-btn"
+                    data-plan-id={p.id}
+                  >
+                    + 对比
+                  </button>
+                </td>
+                <td><a href={`/brands/${p.brandSlug}/`}><strong>{p.brandName}</strong></a></td>
+                <td><a href={`/brands/${p.brandSlug}/#plans`}>{p.name}</a></td>
+                <td><span class="badge badge-blue">{p.billingCycle}</span></td>
+                <td class="num">{p.rawPrice}</td>
+                <td>{p.rawAllowance}</td>
+                <td class="num">{p.metrics.monthlyCostDisplay}</td>
+                <td class="num">{p.metrics.costPerGBDisplay}</td>
+                <td>
+                  <span class={`badge ${p.isConflict ? 'badge-warn' : 'badge-muted'}`}>
+                    {p.evidenceStatus}
+                  </span>
+                  <div class="date-mini">{p.researchDate}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div id="plans-empty" class="card notice-box" hidden style="margin-top: 16px;">
+        <p style="margin-bottom: 10px;">没有符合当前筛选条件的历史套餐记录。</p>
+        <button type="button" id="plans-empty-reset" class="btn btn-primary btn-sm">清除筛选条件</button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline define:vars={{ clientPlans }}>
+  (function () {
+    const cycleEl = document.getElementById('plan-cycle');
+    const budgetEl = document.getElementById('plan-budget');
+    const minGbEl = document.getElementById('plan-min-gb');
+    const sortEl = document.getElementById('plan-sort');
+    const conflictEl = document.getElementById('include-conflicts');
+    const resetBtn = document.getElementById('reset-plan-filters');
+    const emptyResetBtn = document.getElementById('plans-empty-reset');
+    const tbody = document.getElementById('plans-tbody');
+    const emptyBox = document.getElementById('plans-empty');
+    const countEl = document.getElementById('plan-filter-count');
+
+    const compareCountEl = document.getElementById('compare-count');
+    const compareCardsEl = document.getElementById('compare-cards');
+    const clearCompareBtn = document.getElementById('clear-compare-btn');
+
+    const COMPARE_KEY = 'yjc_compare_plans';
+    const planMap = new Map(clientPlans.map((p) => [p.id, p]));
+    let compareIds = [];
+
+    try {
+      const saved = localStorage.getItem(COMPARE_KEY);
+      if (saved) compareIds = JSON.parse(saved).filter((id) => planMap.has(id)).slice(0, 3);
+    } catch (e) {
+      compareIds = [];
+    }
+
+    function saveCompare() {
+      try {
+        localStorage.setItem(COMPARE_KEY, JSON.stringify(compareIds));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderCompareTray() {
+      compareCountEl.textContent = `已选 ${compareIds.length} / 3`;
+      if (compareIds.length === 0) {
+        compareCardsEl.innerHTML =
+          '<p class="compare-empty">在下方表格点击“加入对比”，最多选择 3 个套餐进行同口径比较。</p>';
+      } else {
+        compareCardsEl.innerHTML = compareIds
+          .map((id) => {
+            const p = planMap.get(id);
+            if (!p) return '';
+            return `<div class="compare-card">
+              <div class="compare-card-top">
+                <strong>${esc(p.brandName)} · ${esc(p.name)}</strong>
+                <button type="button" class="remove-compare-btn" data-remove-id="${esc(p.id)}" aria-label="移除对比">✕</button>
+              </div>
+              <dl class="compare-dl">
+                <div><dt>付款周期</dt><dd>${esc(p.billingCycle)}</dd></div>
+                <div><dt>整期实付</dt><dd>${esc(p.rawPrice)}</dd></div>
+                <div><dt>标注额度</dt><dd>${esc(p.rawAllowance)}</dd></div>
+                <div><dt>折合月均</dt><dd>${esc(p.monthlyCostDisplay)}</dd></div>
+                <div><dt>理论每GB</dt><dd>${esc(p.costPerGBDisplay)}</dd></div>
+              </dl>
+            </div>`;
+          })
+          .join('');
+      }
+
+      document.querySelectorAll('.compare-toggle-btn').forEach((btn) => {
+        const id = btn.getAttribute('data-plan-id');
+        const active = compareIds.includes(id);
+        btn.textContent = active ? '✓ 已选' : '+ 对比';
+        btn.classList.toggle('btn-primary', active);
+        btn.classList.toggle('btn-secondary', !active);
+      });
+    }
+
+    function numCmp(a, b) {
+      if (a === null && b === null) return 0;
+      if (a === null) return 1;
+      if (b === null) return -1;
+      return a - b;
+    }
+
+    function renderTable() {
+      const cycle = cycleEl.value;
+      const budget = budgetEl.value ? Number(budgetEl.value) : null;
+      const minGb = minGbEl.value ? Number(minGbEl.value) : null;
+      const includeConflicts = conflictEl.checked;
+      const sortBy = sortEl.value;
+
+      const filtered = clientPlans.filter((p) => {
+        if (!includeConflicts && p.isConflict) return false;
+        if (cycle !== 'ALL' && p.billingCycle !== cycle) return false;
+        if (budget !== null && (p.periodPrice === null || p.periodPrice > budget)) return false;
+        if (minGb !== null && (p.allowanceGB === null || p.allowanceGB < minGb)) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'price-asc') return numCmp(a.periodPrice, b.periodPrice);
+        if (sortBy === 'monthly-asc') return numCmp(a.monthlyCostRaw, b.monthlyCostRaw);
+        return numCmp(a.costPerGBRaw, b.costPerGBRaw);
+      });
+
+      countEl.textContent = `当前匹配 ${filtered.length} 条记录（总库 ${clientPlans.length} 条）`;
+      emptyBox.hidden = filtered.length > 0;
+
+      tbody.innerHTML = filtered
+        .map((p) => {
+          const active = compareIds.includes(p.id);
+          return `<tr>
+            <td>
+              <button type="button" class="btn ${active ? 'btn-primary' : 'btn-secondary'} btn-sm compare-toggle-btn" data-plan-id="${esc(p.id)}">
+                ${active ? '✓ 已选' : '+ 对比'}
+              </button>
+            </td>
+            <td><a href="/brands/${esc(p.brandSlug)}/"><strong>${esc(p.brandName)}</strong></a></td>
+            <td><a href="/brands/${esc(p.brandSlug)}/#plans">${esc(p.name)}</a></td>
+            <td><span class="badge badge-blue">${esc(p.billingCycle)}</span></td>
+            <td class="num">${esc(p.rawPrice)}</td>
+            <td>${esc(p.rawAllowance)}</td>
+            <td class="num">${esc(p.monthlyCostDisplay)}</td>
+            <td class="num">${esc(p.costPerGBDisplay)}</td>
+            <td>
+              <span class="badge ${p.isConflict ? 'badge-warn' : 'badge-muted'}">${esc(p.evidenceStatus)}</span>
+              <div class="date-mini">${esc(p.researchDate)}</div>
+            </td>
+          </tr>`;
+        })
+        .join('');
+    }
+
+    tbody.addEventListener('click', (e) => {
+      const btn = e.target.closest('.compare-toggle-btn');
+      if (!btn) return;
+      const id = btn.getAttribute('data-plan-id');
+      const idx = compareIds.indexOf(id);
+      if (idx >= 0) {
+        compareIds.splice(idx, 1);
+      } else {
+        if (compareIds.length >= 3) {
+          compareIds.shift();
+        }
+        compareIds.push(id);
+      }
+      saveCompare();
+      renderCompareTray();
+    });
+
+    compareCardsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.remove-compare-btn');
+      if (!btn) return;
+      const id = btn.getAttribute('data-remove-id');
+      compareIds = compareIds.filter((x) => x !== id);
+      saveCompare();
+      renderCompareTray();
+    });
+
+    clearCompareBtn.addEventListener('click', () => {
+      compareIds = [];
+      saveCompare();
+      renderCompareTray();
+    });
+
+    function resetAll() {
+      cycleEl.value = 'ALL';
+      budgetEl.value = '';
+      minGbEl.value = '';
+      sortEl.value = 'pergb-asc';
+      conflictEl.checked = false;
+      renderTable();
+    }
+
+    [cycleEl, budgetEl, minGbEl, sortEl, conflictEl].forEach((el) => {
+      el.addEventListener('input', renderTable);
+      el.addEventListener('change', renderTable);
+    });
+    resetBtn.addEventListener('click', resetAll);
+    emptyResetBtn.addEventListener('click', resetAll);
+
+    renderTable();
+    renderCompareTray();
+  })();
+</script>
+
+<style>
+  .plans-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+  }
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .control-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-title);
+  }
+  .control-group input,
+  .control-group select {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    font-size: 0.94rem;
+    background: var(--surface-white);
+    color: var(--ink-title);
+  }
+  .checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600 !important;
+  }
+  .checkbox-label input {
+    min-height: auto;
+    width: 18px;
+    height: 18px;
+  }
+  .filter-status {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .date-mini {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  .compare-tray-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  :global(.compare-empty) {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    grid-column: 1 / -1;
+  }
+  :global(.compare-card) {
+    background: var(--ice-bg);
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  :global(.compare-card-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  :global(.remove-compare-btn) {
+    min-width: 32px;
+    min-height: 32px;
+    border: 1px solid var(--border-line);
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  :global(.compare-dl) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    margin: 0;
+    font-size: 0.84rem;
+  }
+  :global(.compare-dl dt) {
+    color: var(--ink-muted);
+  }
+  :global(.compare-dl dd) {
+    margin: 0;
+    font-weight: 700;
+    color: var(--ink-title);
+  }
+  @media (max-width: 820px) {
+    .plans-filter-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .plans-filter-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

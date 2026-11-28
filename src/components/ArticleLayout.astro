@@ -1,0 +1,157 @@
+---
+import Layout from './Layout.astro';
+import { SITE_ARTICLES } from '../data/articles';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  h1: string;
+  description: string;
+  canonicalPath: string;
+  categoryLabel: string;
+  updatedAt?: string;
+  breadcrumbs: BreadcrumbItem[];
+  relatedUrls?: string[];
+}
+
+const {
+  title,
+  h1,
+  description,
+  canonicalPath,
+  categoryLabel,
+  updatedAt = '2026-11-27',
+  breadcrumbs,
+  relatedUrls = [],
+} = Astro.props;
+
+const relatedArticles = SITE_ARTICLES.filter((a) => relatedUrls.includes(a.url));
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  datePublished: updatedAt,
+  dateModified: updatedAt,
+  author: {
+    '@type': 'Organization',
+    name: '云机场',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: '云机场',
+  },
+  mainEntityOfPage: `https://yunjichang.blog${canonicalPath}`,
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  schemas={[articleSchema]}
+>
+  <article class="section">
+    <div class="container article-container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        {breadcrumbs.map((b, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {i === breadcrumbs.length - 1 ? (
+              <span aria-current="page">{b.name}</span>
+            ) : (
+              <a href={b.url}>{b.name}</a>
+            )}
+          </>
+        ))}
+      </nav>
+
+      <header class="article-header">
+        <div class="article-badges">
+          <span class="badge badge-blue">{categoryLabel}</span>
+          <span class="badge badge-muted">更新日期：{updatedAt}</span>
+        </div>
+        <h1>{h1}</h1>
+        <p class="article-desc">{description}</p>
+      </header>
+
+      <div class="card article-body">
+        <slot />
+      </div>
+
+      <aside class="card article-footer-box" style="margin-top: 24px;">
+        <h3>延伸阅读与站内入口</h3>
+        <ul class="related-links">
+          {relatedArticles.map((item) => (
+            <li><a href={item.url}>{item.h1}</a></li>
+          ))}
+          <li><a href="/brands/">浏览34家云机场品牌档案</a></li>
+          <li><a href="/plans/">查看168条历史套餐对比表</a></li>
+          <li><a href="/tools/data-estimator/">打开每月流量估算计算器</a></li>
+        </ul>
+        <div style="margin-top: 14px;">
+          <a href={breadcrumbs[breadcrumbs.length - 2]?.url ?? '/'} class="btn btn-secondary btn-sm">
+            ← 返回{breadcrumbs[breadcrumbs.length - 2]?.name ?? '首页'}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .article-header {
+    margin-bottom: 24px;
+  }
+  .article-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .article-desc {
+    font-size: 1.05rem;
+    color: var(--ink-body);
+    margin-bottom: 0;
+  }
+  .article-body {
+    padding: 28px;
+  }
+  .article-body :global(h2) {
+    margin-top: 1.6rem;
+    font-size: 1.35rem;
+  }
+  .article-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .article-body :global(h3) {
+    margin-top: 1.2rem;
+    font-size: 1.1rem;
+  }
+  .article-body :global(ul),
+  .article-body :global(ol) {
+    padding-left: 20px;
+    margin-bottom: 1rem;
+  }
+  .article-body :global(li) {
+    margin-bottom: 6px;
+  }
+  .related-links {
+    padding-left: 18px;
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  @media (max-width: 600px) {
+    .article-body {
+      padding: 20px;
+    }
+  }
+</style>

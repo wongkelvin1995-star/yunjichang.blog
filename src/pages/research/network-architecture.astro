@@ -1,0 +1,51 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import CloudNetworkSvg from '../../components/CloudNetworkSvg.astro';
+---
+
+<ArticleLayout
+  title="云机场网络架构解析：直连、中转与专线有何区别 - 云机场"
+  h1="云机场网络架构解析：直连、中转与专线有何区别"
+  description="图解云机场入口节点、中转节点与出口节点的工作方式，辨析直连、BGP中转与IPLC/IEPL专线宣传的证据边界。"
+  canonicalPath="/research/network-architecture/"
+  categoryLabel="网络研究"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络研究', url: '/research/' },
+    { name: '网络架构解析', url: '/research/network-architecture/' },
+  ]}
+  relatedUrls={['/regions/', '/research/network-quality/', '/research/cloud-network-basics/']}
+>
+  <h2>入口、中转与出口：一张图理解云机场线路</h2>
+  <p>
+    一次完整的代理连接通常经过三个逻辑环节：<strong>入口接入层</strong>（用户设备首先连接的服务器）、<strong>跨境传输/中转层</strong>（负责跨越国际出口瓶颈的链路）与<strong>落地出口层</strong>（最终向目标网站发起请求的海外服务器）。许多用户把“节点地区”当成全部，实际上决定连接稳定性的往往是前两段路径。
+  </p>
+
+  <div style="margin: 18px 0;">
+    <CloudNetworkSvg variant="topology" />
+  </div>
+
+  <h2>三种常见线路架构的客观差异</h2>
+  <h3>1. 直连线路</h3>
+  <p>
+    用户本地网络通过常规公网路由直接连接海外出口服务器。优点是结构简单、成本较低；局限在于完全暴露在公网跨境路由波动之下，晚高峰时期容易受国际出口拥塞影响而出现高丢包或断流。
+  </p>
+
+  <h3>2. 公网中转（BGP / 多线入口）</h3>
+  <p>
+    用户先连接至境内多线 BGP 入口服务器，再由入口服务器通过运营商优化线路转发至海外中转或落地节点。相比纯直连，BGP 入口能改善不同宽带运营商（电信、联通、移动）之间的接入一致性，但跨境段仍可能受公网环境波动影响。
+  </p>
+
+  <h3>3. 专线传输（如 IPLC / IEPL 等产品描述）</h3>
+  <p>
+    在企业网络语境中，IPLC/IEPL 指点对点跨境专用通道。在零售云机场资料中，部分品牌档案的外部来源会标注“IPLC”或“专线”字样（例如灵动云、闪跃 FlashLeap 等外部记录）。
+  </p>
+
+  <h2>证据要求：为什么不能把“专线”当成 SLA 保证？</h2>
+  <div class="notice-box notice-warn">
+    <strong>核验边界提示：</strong>外部资料或商家宣传中出现“专线”“IPLC”名称，只能视为产品描述线索，不能自动证明物理链路独享、无超售、全节点采用相同架构或具备合同级 SLA 赔偿保障。
+  </div>
+  <p style="margin-top: 12px;">
+    对于普通个人订阅，更重要的是通过短周期实际使用观察晚高峰丢包与切换冗余；对于确有稳定性要求的工作流，则应向服务商索取故障处理机制与备用入口说明，而非仅凭宣传名词下单。
+  </p>
+</ArticleLayout>

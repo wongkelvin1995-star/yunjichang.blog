@@ -1,0 +1,182 @@
+---
+import Layout from '../components/Layout.astro';
+import { getAllBrands, getAllPlans } from '../data/catalog';
+import { calculatePlanCost } from '../lib/cost';
+
+const brands = getAllBrands().map((b) => ({
+  brandId: b.brandId,
+  name: b.name,
+  slug: b.slug,
+  editorRank: b.editorRank,
+  recordCount: b.recordCount,
+}));
+
+const plans = getAllPlans().map((p) => {
+  const m = calculatePlanCost(p);
+  return {
+    id: p.id,
+    brandName: p.brandName,
+    brandSlug: p.brandSlug,
+    name: p.name,
+    rawPrice: p.rawPrice,
+    billingCycle: p.billingCycle,
+    rawAllowance: p.rawAllowance,
+    monthlyCostDisplay: m.monthlyCostDisplay,
+    costPerGBDisplay: m.costPerGBDisplay,
+  };
+});
+---
+
+<Layout
+  title="本地收藏与对比记录 - 云机场"
+  description="查看和管理保存在当前浏览器 localStorage 中的收藏品牌与套餐对比清单。"
+  canonicalPath="/account/"
+  noindex={true}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '本地收藏与对比', url: '/account/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">本地收藏与对比</span>
+      </nav>
+
+      <h1>本地收藏与对比记录</h1>
+      <div class="notice-box" style="margin-bottom: 24px;">
+        <strong>隐私与功能说明：</strong>本页面数据仅保存在您当前浏览器的 <code>localStorage</code> 中，<strong>不提供云端账户注册、登录或跨设备同步</strong>。若您清除了浏览器缓存或开启无痕模式，记录将被重置。
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <h2 style="margin:0;">收藏的品牌档案</h2>
+            <button type="button" id="clear-favs-btn" class="btn btn-secondary btn-sm">清空收藏</button>
+          </div>
+          <div id="fav-brands-list"></div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <h2 style="margin:0;">待对比套餐记录</h2>
+            <button type="button" id="clear-saved-plans-btn" class="btn btn-secondary btn-sm">清空对比</button>
+          </div>
+          <div id="saved-plans-list"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline define:vars={{ brands, plans }}>
+  (function () {
+    const FAV_KEY = 'yjc_favorite_brands';
+    const CMP_KEY = 'yjc_compare_plans';
+    const favEl = document.getElementById('fav-brands-list');
+    const cmpEl = document.getElementById('saved-plans-list');
+    const clearFavBtn = document.getElementById('clear-favs-btn');
+    const clearCmpBtn = document.getElementById('clear-saved-plans-btn');
+
+    const brandMap = new Map(brands.map((b) => [b.brandId, b]));
+    const planMap = new Map(plans.map((p) => [p.id, p]));
+
+    function readJson(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function render() {
+      const favIds = readJson(FAV_KEY);
+      if (favIds === null) {
+        favEl.innerHTML = '<p>当前浏览器环境禁用了 localStorage，无法读取本地收藏。</p>';
+      } else {
+        const matched = favIds.map((id) => brandMap.get(id)).filter(Boolean);
+        if (matched.length === 0) {
+          favEl.innerHTML =
+            '<p>暂无收藏品牌。前往 <a href="/brands/">品牌档案目录</a> 或任意品牌详情页点击“收藏到本地清单”。</p>';
+        } else {
+          favEl.innerHTML = matched
+            .map(
+              (b) => `<div class="saved-row">
+                <div>
+                  <a href="/brands/${esc(b.slug)}/"><strong>${esc(b.name)}</strong></a>
+                  <div class="saved-sub">编辑顺序 #${b.editorRank} · ${b.recordCount} 条历史记录</div>
+                </div>
+                <a href="/brands/${esc(b.slug)}/" class="btn btn-secondary btn-sm">查看</a>
+              </div>`
+            )
+            .join('');
+        }
+      }
+
+      const cmpIds = readJson(CMP_KEY);
+      if (cmpIds === null) {
+        cmpEl.innerHTML = '<p>当前浏览器环境禁用了 localStorage，无法读取对比记录。</p>';
+      } else {
+        const matchedP = cmpIds.map((id) => planMap.get(id)).filter(Boolean);
+        if (matchedP.length === 0) {
+          cmpEl.innerHTML =
+            '<p>暂无对比套餐。前往 <a href="/plans/">套餐对比页</a> 点击“+ 对比”添加最多 3 个方案。</p>';
+        } else {
+          cmpEl.innerHTML = matchedP
+            .map(
+              (p) => `<div class="saved-row">
+                <div>
+                  <a href="/brands/${esc(p.brandSlug)}/#plans"><strong>${esc(p.brandName)} · ${esc(p.name)}</strong></a>
+                  <div class="saved-sub">${esc(p.billingCycle)} · ${esc(p.rawPrice)} · ${esc(p.rawAllowance)} · 每GB ${esc(p.costPerGBDisplay)}</div>
+                </div>
+                <a href="/plans/" class="btn btn-secondary btn-sm">去对比</a>
+              </div>`
+            )
+            .join('');
+        }
+      }
+    }
+
+    clearFavBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(FAV_KEY);
+      } catch (e) {}
+      render();
+    });
+
+    clearCmpBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(CMP_KEY);
+      } catch (e) {}
+      render();
+    });
+
+    render();
+  })();
+</script>
+
+<style>
+  :global(.saved-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-line);
+  }
+  :global(.saved-row:last-child) {
+    border-bottom: none;
+  }
+  :global(.saved-sub) {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+</style>

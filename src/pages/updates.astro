@@ -1,0 +1,47 @@
+---
+import ArticleLayout from '../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="云机场资料更新与纠错记录 - 云机场"
+  h1="云机场资料更新与纠错记录"
+  description="记录云机场品牌档案、套餐价格、入口状态及研究专题的实际修订日期与改动说明。"
+  canonicalPath="/updates/"
+  categoryLabel="更新日志"
+  updatedAt="2026-11-28"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '更新记录', url: '/updates/' },
+  ]}
+  relatedUrls={['/methodology/', '/brands/', '/plans/']}
+>
+  <h2>更新原则</h2>
+  <p>
+    本站仅在完成新来源核实、错误修正或结构化数据校对后更新对应页面的日期与 sitemap <code>lastmod</code>，不会在每次构建时批量刷新所有历史档案日期。
+  </p>
+
+  <h2>版本记录</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>范围</th>
+          <th>改动说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">2026-11-28</td>
+          <td>34 家品牌母档全量同步（V2.0 / V2.2）</td>
+          <td>保留灵动云 V2.2（29 条报价 + 6 条重置包，委托方已核实标记），迁移 17 份旧档为 V2.0，新增 16 家公开资料品牌，全量更新 34 条指定 AFF 链接（共 491 条历史报价记录），并统一灵动云 Clash 官方客服咨询口径。</td>
+        </tr>
+        <tr>
+          <td class="num">2026-11-27</td>
+          <td>18 份品牌 MD 初始档案</td>
+          <td>完成 00 号索引与 01–18 号品牌档案整理，核对原始推广链接与口径冲突备注。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ArticleLayout>

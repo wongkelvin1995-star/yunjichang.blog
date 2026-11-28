@@ -1,0 +1,48 @@
+---
+import Layout from '../../components/Layout.astro';
+import { SITE_ARTICLES } from '../../data/articles';
+
+const researchArticles = SITE_ARTICLES.filter((a) => a.category === 'research');
+---
+
+<Layout
+  title="云机场网络研究中心 - 云机场"
+  description="系统整理云机场概念、网络线路架构、六项质量指标、订阅成本公式、流量重置规则、设备兼容与服务条款核验指南。"
+  canonicalPath="/research/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络研究', url: '/research/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">网络研究</span>
+      </nav>
+
+      <span class="eyebrow">技术与决策专题中心</span>
+      <h1>云机场网络研究中心</h1>
+      <p class="section-desc" style="margin-bottom: 28px;">
+        每一篇专题均围绕单一明确的用户决策问题撰写，区分概念事实、计算方法与验证边界，不将通用科普写成特定品牌的实测结论。
+      </p>
+
+      <div class="grid grid-3">
+        {researchArticles.map((article) => (
+          <article class="card card-hover" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--ink-muted);">
+              <span class="badge badge-blue">{article.categoryLabel}</span>
+              <time datetime={article.updatedAt}>{article.updatedAt}</time>
+            </div>
+            <h2 style="font-size:1.15rem; margin:0;">
+              <a href={article.url} style="color:var(--ink-title);">{article.h1}</a>
+            </h2>
+            <p style="font-size:0.93rem; flex:1; margin:0;">{article.summary}</p>
+            <a href={article.url} class="btn btn-secondary btn-sm">阅读完整专题 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

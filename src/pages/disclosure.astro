@@ -1,0 +1,56 @@
+---
+import ArticleLayout from '../components/ArticleLayout.astro';
+import { getAllBrands } from '../data/catalog';
+
+const brands = getAllBrands();
+---
+
+<ArticleLayout
+  title="推广关系与利益披露 - 云机场"
+  h1="推广关系与利益披露"
+  description="公开披露云机场（yunjichang.blog）34家品牌推广链接（AFF）的佣金关系、展示顺序来源及外链规范。"
+  canonicalPath="/disclosure/"
+  categoryLabel="利益披露"
+  updatedAt="2026-11-28"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '推广关系披露', url: '/disclosure/' },
+  ]}
+  relatedUrls={['/methodology/', '/about/', '/terms/']}
+>
+  <h2>核心披露声明</h2>
+  <p>
+    云机场（yunjichang.blog）收录的 34 家品牌页面均包含由资料委托方提供的推广链接（Affiliate Link，含邀请码参数）。当访问者通过这些链接前往第三方站点注册或订阅服务时，本站可能会获得一定比例的推广佣金，这不会增加用户的额外付费成本。
+  </p>
+
+  <h2>展示顺序与内容独立性</h2>
+  <ul>
+    <li><strong>展示顺序：</strong>34 家品牌的列表顺序沿用母档目录序号，并非根据测速成绩或用户评分生成的性能排行榜。</li>
+    <li><strong>链接规范：</strong>本站所有外部推广链接均使用 <code>rel="sponsored nofollow noopener"</code> 属性并在新窗口打开，明确区分第三方入口与本站研究页面。</li>
+    <li><strong>如实保留风险：</strong>推广关系不改变任何品牌的客观记录，所有口径冲突、入口加载异常、缺失的退款条款与历史版本差异均按原样展示。</li>
+  </ul>
+
+  <h2>已收录的 34 家推广入口域名清单</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>品牌</th>
+          <th>推广入口域名</th>
+          <th>对应档案页</th>
+        </tr>
+      </thead>
+      <tbody>
+        {brands.map((b) => (
+          <tr>
+            <td class="num">{b.displayOrder}</td>
+            <td><strong>{b.name}</strong></td>
+            <td><code>{b.affiliateDomain}</code></td>
+            <td><a href={`/brands/${b.slug}/`}>查看档案</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</ArticleLayout>

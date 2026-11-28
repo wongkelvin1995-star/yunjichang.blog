@@ -1,0 +1,42 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="云机场网络质量怎么看？延迟、丢包与晚高峰指标 - 云机场"
+  h1="云机场网络质量怎么看？延迟、丢包与晚高峰指标"
+  description="系统说明延迟、抖动、丢包率、带宽、晚高峰波动与连接成功率的测量方法及单次测速的局限性。"
+  canonicalPath="/research/network-quality/"
+  categoryLabel="网络研究"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络研究', url: '/research/' },
+    { name: '网络质量指标', url: '/research/network-quality/' },
+  ]}
+  relatedUrls={['/research/network-architecture/', '/scenarios/video/', '/methodology/']}
+>
+  <h2>带宽高不一定延迟低：网络质量六项核心指标</h2>
+  <p>
+    许多测速图表只放大展示“峰值下载速度”，但这往往掩盖了日常使用中最影响体验的问题。完整评估一条代理线路的连接质量，需要同时观察以下六项指标：
+  </p>
+  <ol>
+    <li><strong>往返延迟（RTT / Latency）：</strong>数据包从本地到达出口并返回的时间（毫秒 ms）。影响网页首包响应、SSH 敲击与实时交互手感。</li>
+    <li><strong>延迟抖动（Jitter）：</strong>连续多次延迟测量之间的方差或波动幅度。抖动过高会导致视频会议卡顿、语音断续或实时游戏瞬移。</li>
+    <li><strong>丢包率（Packet Loss）：</strong>传输过程中未能成功到达的数据包比例。即便标称带宽很高，只要存在 2%–5% 的持续丢包，TCP 重传就会导致实际吞吐量断崖式下跌。</li>
+    <li><strong>可用带宽（Throughput）：</strong>单位时间内能稳定传输的数据量（Mbps）。主要影响 4K 视频缓冲与大文件下载速度。</li>
+    <li><strong>晚高峰一致性（20:00–23:00）：</strong>工作日与周末晚间高并发时段的性能衰减幅度。</li>
+    <li><strong>连接成功率（Handshake Success Rate）：</strong>在切换网络或长时间静默后，新建立连接是否能一次成功而无需频繁重试。</li>
+  </ol>
+
+  <h2>为什么单次外部测速不能代表长期质量？</h2>
+  <p>
+    在本站收录的 18 家品牌档案中，部分品牌包含第三方于 2026 年 10 月发起的单次外部测试记录（如广州 IPCheck.ing 样本）。这类记录受限于<strong>测试者所在城市、本地宽带运营商（电信/联通/移动）、测试时间点与当时节点负载</strong>，无法外推至所有地区用户或当前时段。
+  </p>
+
+  <h2>可复现的自测方法建议</h2>
+  <ul>
+    <li><strong>固定变量：</strong>使用同一台设备、同一本地宽带网络（避免同时开启大流量下载）和相同的测试目标。</li>
+    <li><strong>分时段采样：</strong>分别在非高峰（如上午 10:00）与晚高峰（20:30–22:30）连续 3–5 天记录，取中位数而非单次最高值。</li>
+    <li><strong>记录失败次数：</strong>除了速度与延迟，同样记录超时、断流与手动切换节点的频率。</li>
+  </ul>
+</ArticleLayout>

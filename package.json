@@ -1,0 +1,32 @@
+{
+  "name": "yunjichang.blog",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check || tsc --noEmit",
+    "test": "vitest run",
+    "import:md": "tsx scripts/import-md.ts",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "validate:seo": "tsx scripts/validate-seo.ts",
+    "check:links": "tsx scripts/check-links.ts",
+    "indexnow": "tsx scripts/indexnow.ts --dry-run",
+    "verify:all": "npm run validate:data && npm test && npm run build && npm run validate:seo && npm run check:links && npm run indexnow"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

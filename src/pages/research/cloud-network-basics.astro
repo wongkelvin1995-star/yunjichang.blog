@@ -1,0 +1,43 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="云机场是什么？云端代理订阅服务的选择标准 - 云机场"
+  h1="云机场是什么？云端代理订阅服务的选择标准"
+  description="解释云机场与云梯子的基本概念、与传统VPN的区别、常见订阅模式及购买前必须核对的使用条件。"
+  canonicalPath="/research/cloud-network-basics/"
+  categoryLabel="网络研究"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络研究', url: '/research/' },
+    { name: '云机场是什么', url: '/research/cloud-network-basics/' },
+  ]}
+  relatedUrls={['/research/network-architecture/', '/research/subscription-cost/', '/research/service-terms/']}
+>
+  <h2>直接结论：云机场是什么？</h2>
+  <p>
+    “云机场”（有时也被称为云梯子或云端网络代理订阅服务）并不是某一家特定公司的官方名称，而是中文网络环境中对<strong>基于订阅链接分发节点列表的网络代理服务</strong>的统称。用户向服务商购买按周期或按流量计费的订阅后，将订阅 URL 导入支持的客户端（或使用官方客户端），即可按分流规则访问不同地区的出口节点。
+  </p>
+
+  <h2>云机场与传统 VPN 有什么区别？</h2>
+  <p>虽然两者都用于建立加密的网络传输通道，但在协议栈、路由粒度与计费方式上存在明显差异：</p>
+  <ul>
+    <li><strong>协议与传输方式：</strong>传统商业 VPN 多基于 IPsec、OpenVPN 或 WireGuard 建立虚拟网卡级的全局隧道；云机场服务通常使用 Shadowsocks、Trojan、VMess、VLESS 或 Hysteria 等代理协议，在应用层或分流规则层面转发流量。</li>
+    <li><strong>分流灵活度：</strong>云机场配套客户端普遍支持基于域名、IP 段或 GeoIP 的细粒度规则分流（例如本地直连、海外服务走指定地区节点），减少不必要的带宽绕行。</li>
+    <li><strong>计费口径差异：</strong>传统 VPN 常见按月/年不限流量但限制设备数量；云机场则普遍采用“周期 + 月度重置流量额度”或“一次性总流量包”模式，不同套餐的流量重置规则与倍率差异很大。</li>
+  </ul>
+
+  <h2>选购云机场服务的核心评估维度</h2>
+  <ol>
+    <li><strong>信息透明度与来源可追溯性：</strong>是否存在明确的付款周期说明、流量重置口径与退款条款？公开资料中是否有版本冲突？</li>
+    <li><strong>付款周期与试错成本：</strong>首次接触某品牌时，优先选择月付或小额周期验证自身网络环境兼容性，而非直接购买长周期年付套餐。</li>
+    <li><strong>线路架构与晚高峰表现：</strong>关注入口与跨境传输方式，并用多日、同终端的复现测量替代单次测速截图。</li>
+    <li><strong>客户端与设备限制：</strong>确认是否提供通用第三方订阅格式，或仅限专用客户端，同时核对同时在线设备数与 IP 限制。</li>
+  </ol>
+
+  <h2>使用条件与合规边界</h2>
+  <p>
+    不同国家与地区对跨境网络代理服务的使用存在不同的法律法规与网络管理要求；同时，流媒体平台与 AI 服务商也有各自的地区访问政策与账号风控条款。用户在评估任何云端网络服务前，均应确认自身使用场景符合当地法规及目标平台的服务条款。
+  </p>
+</ArticleLayout>

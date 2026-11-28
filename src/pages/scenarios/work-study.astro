@@ -1,0 +1,37 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="云机场办公与学习场景：如何估算网络与流量需求 - 云机场"
+  h1="云机场办公与学习场景：如何估算网络与流量需求"
+  description="针对远程办公、跨境电商、外贸协作、科研资料与在线学习，给出视频会议与文件传输的流量预算方法。"
+  canonicalPath="/scenarios/work-study/"
+  categoryLabel="应用场景"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '应用场景', url: '/scenarios/' },
+    { name: '办公与学习场景', url: '/scenarios/work-study/' },
+  ]}
+  relatedUrls={['/tools/data-estimator/', '/research/device-compatibility/', '/research/service-terms/']}
+>
+  <h2>视频会议与文件传输的流量预算怎么做？</h2>
+  <p>
+    对于远程办公、跨境电商、外贸业务、留学生网课与学术科研检索而言，网络需求的核心不是“极限跑分”，而是<strong>工作时段低丢包、低抖动、多设备协同与可预测的月度流量预算</strong>。
+  </p>
+
+  <h2>典型办公与学习活动的流量估算</h2>
+  <ul>
+    <li><strong>文档检索、邮件与 SaaS 后台：</strong>每日 4–6 小时通常仅消耗 0.5–1.5 GB（每月约 15–45 GB）。</li>
+    <li><strong>线上视频会议（共享屏幕 / 高清摄像头）：</strong>单路高清会议约消耗 0.8–1.5 GB/小时；若每日开会 2 小时，每月 22 个工作日约需 35–66 GB。</li>
+    <li><strong>科研文献、Git 仓库与网盘同步：</strong>取决于项目体积，建议单独留出 20–50 GB 的月度固定下载预算。</li>
+  </ul>
+
+  <h2>办公学习人群的四个核验重点</h2>
+  <ol>
+    <li><strong>多设备在线数：</strong>日常通常同时使用笔记本电脑与手机（有时加平板），购买前需确认同时在线设备限制。</li>
+    <li><strong>稳定性冗余：</strong>不要把全部工作流押注在单一订阅的单一节点上；对连续性要求高时，可考虑保留一条一次性流量包作为备用。</li>
+    <li><strong>IP 一致性与账号安全：</strong>部分跨境电商后台与企业系统对登录 IP 地区频繁变更较敏感，建议固定使用同一地区节点并核对平台安全策略。</li>
+    <li><strong>优先短周期验证：</strong>在未确认本地办公网络与客户端兼容性前，避免直接购买年付大额套餐。</li>
+  </ol>
+</ArticleLayout>

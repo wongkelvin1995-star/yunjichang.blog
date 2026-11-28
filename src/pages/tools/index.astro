@@ -1,0 +1,49 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+
+<Layout
+  title="云机场订阅决策工具中心 - 云机场"
+  description="提供月度流量估算器与套餐口径核对工具，帮助用户基于自身使用时长与预算筛选历史候选订阅方案。"
+  canonicalPath="/tools/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '决策工具', url: '/tools/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">决策工具</span>
+      </nav>
+
+      <span class="eyebrow">订阅决策工具中心</span>
+      <h1>云机场订阅决策工具中心</h1>
+      <p class="section-desc" style="margin-bottom: 28px;">
+        所有计算公式均在页面公开说明，不依赖远程黑盒接口，也不会因推广关系强行推荐不符合预算的套餐。
+      </p>
+
+      <div class="grid grid-2">
+        <article class="card card-hover">
+          <span class="badge badge-teal">交互计算器</span>
+          <h2 style="margin-top: 10px;">流量估算与套餐容量计算器</h2>
+          <p>
+            按每日网页/AI办公、1080p/4K视频、视频会议时长及安全余量估算月度流量（GB），并基于明确月重置额度筛选历史候选方案。
+          </p>
+          <a href="/tools/data-estimator/" class="btn btn-primary btn-sm">打开流量计算器 →</a>
+        </article>
+
+        <article class="card card-hover">
+          <span class="badge badge-blue">历史价目筛选</span>
+          <h2 style="margin-top: 10px;">491条历史套餐横向对比表</h2>
+          <p>
+            按付款周期、整期预算上限与最低流量筛选，支持最多 3 个同口径方案并排对比，默认排除存在口径冲突的记录。
+          </p>
+          <a href="/plans/" class="btn btn-secondary btn-sm">进入套餐对比表 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>

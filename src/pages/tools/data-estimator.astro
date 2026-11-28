@@ -1,0 +1,325 @@
+---
+import Layout from '../../components/Layout.astro';
+import { getAllPlans } from '../../data/catalog';
+import { calculatePlanCost } from '../../lib/cost';
+
+// Only monthly-reset, non-conflict plans with clear price & allowance participate in candidate matching
+const candidatePlans = getAllPlans()
+  .filter((p) => !p.isConflict && p.resetMode === 'monthly_reset' && p.periodPrice !== null && p.allowanceGB !== null)
+  .map((p) => {
+    const m = calculatePlanCost(p);
+    return {
+      brandName: p.brandName,
+      brandSlug: p.brandSlug,
+      name: p.name,
+      billingCycle: p.billingCycle,
+      periodPrice: p.periodPrice!,
+      rawPrice: p.rawPrice,
+      allowanceGB: p.allowanceGB!,
+      monthlyCostRaw: m.monthlyCostRaw,
+      monthlyCostDisplay: m.monthlyCostDisplay,
+      costPerGBDisplay: m.costPerGBDisplay,
+      costPerGBRaw: m.costPerGBRaw,
+    };
+  });
+---
+
+<Layout
+  title="云机场流量估算与套餐容量计算器 - 云机场"
+  description="输入每日上网、AI办公、视频会议与高清视频时长，计算含安全余量的每月GB需求，并按预算匹配明确月重置的历史候选套餐。"
+  canonicalPath="/tools/data-estimator/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '决策工具', url: '/tools/' },
+    { name: '流量估算计算器', url: '/tools/data-estimator/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/tools/">决策工具</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">流量估算计算器</span>
+      </nav>
+
+      <span class="eyebrow">流量与预算规划</span>
+      <h1>云机场流量估算与套餐容量计算器</h1>
+      <p class="section-desc" style="margin-bottom: 24px;">
+        计算公式：<code>月度估算用量 = (∑(每日时长 × 估算GB/小时) × 每月天数 + 其他月度用量) × (1 + 安全余量%)</code>。所有默认速率均为“估算，可修改”，不宣称特定平台实际耗流。
+      </p>
+
+      <div class="estimator-layout">
+        <form id="estimator-form" class="card estimator-form">
+          <h2>1. 输入日常使用场景（预设均为估算，可修改）</h2>
+
+          <div class="activity-row">
+            <div>
+              <label for="act-web-h">网页浏览 / 资料检索 / AI文本（小时/天）</label>
+              <input id="act-web-h" type="number" min="0" max="24" step="0.5" value="2" />
+            </div>
+            <div>
+              <label for="act-web-r">估算速率（GB/小时，可修改）</label>
+              <input id="act-web-r" type="number" min="0" step="0.05" value="0.15" />
+            </div>
+          </div>
+
+          <div class="activity-row">
+            <div>
+              <label for="act-hd-h">1080p 高清视频 / 直播（小时/天）</label>
+              <input id="act-hd-h" type="number" min="0" max="24" step="0.5" value="1" />
+            </div>
+            <div>
+              <label for="act-hd-r">估算速率（GB/小时，可修改）</label>
+              <input id="act-hd-r" type="number" min="0" step="0.1" value="2.0" />
+            </div>
+          </div>
+
+          <div class="activity-row">
+            <div>
+              <label for="act-4k-h">4K 超清视频（小时/天）</label>
+              <input id="act-4k-h" type="number" min="0" max="24" step="0.5" value="0" />
+            </div>
+            <div>
+              <label for="act-4k-r">估算速率（GB/小时，可修改）</label>
+              <input id="act-4k-r" type="number" min="0" step="0.5" value="8.0" />
+            </div>
+          </div>
+
+          <div class="activity-row">
+            <div>
+              <label for="act-meet-h">视频会议 / 语音协作（小时/天）</label>
+              <input id="act-meet-h" type="number" min="0" max="24" step="0.5" value="0.5" />
+            </div>
+            <div>
+              <label for="act-meet-r">估算速率（GB/小时，可修改）</label>
+              <input id="act-meet-r" type="number" min="0" step="0.1" value="1.0" />
+            </div>
+          </div>
+
+          <div class="activity-row">
+            <div>
+              <label for="est-days">每月使用天数</label>
+              <input id="est-days" type="number" min="1" max="31" step="1" value="30" />
+            </div>
+            <div>
+              <label for="est-other">其他月度固定用量（更新/同步/下载 GB）</label>
+              <input id="est-other" type="number" min="0" step="5" value="15" />
+            </div>
+          </div>
+
+          <div class="activity-row">
+            <div>
+              <label for="est-margin">安全余量比例（%）</label>
+              <input id="est-margin" type="number" min="0" max="100" step="5" value="20" />
+            </div>
+            <div>
+              <label for="est-budget">期望折合月预算上限（¥，可选）</label>
+              <input id="est-budget" type="number" min="0" step="5" value="60" />
+            </div>
+          </div>
+        </form>
+
+        <div class="estimator-result-col">
+          <div class="card result-summary">
+            <h2>2. 估算结果</h2>
+            <div class="result-kpis">
+              <div class="kpi-box">
+                <span class="kpi-label">基础月度估算</span>
+                <strong id="res-base" class="kpi-val num">0.0 GB</strong>
+              </div>
+              <div class="kpi-box kpi-primary">
+                <span class="kpi-label">含安全余量建议额度</span>
+                <strong id="res-total" class="kpi-val num">0.0 GB</strong>
+              </div>
+            </div>
+            <p class="result-note">
+              若节点存在高于 1.0× 的流量倍率，请相应上调安全余量比例。
+            </p>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <h2>3. 符合条件的历史候选套餐</h2>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);">
+              仅从“明确按月重置且无口径冲突”的历史记录中筛选月额度 ≥ 建议值且折合月费 ≤ 预算上限的候选项（不含未确认报价承诺）。
+            </p>
+            <div id="est-candidates" class="candidates-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline define:vars={{ candidatePlans }}>
+  (function () {
+    const ids = [
+      'act-web-h', 'act-web-r',
+      'act-hd-h', 'act-hd-r',
+      'act-4k-h', 'act-4k-r',
+      'act-meet-h', 'act-meet-r',
+      'est-days', 'est-other', 'est-margin', 'est-budget',
+    ];
+    const els = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+    const resBase = document.getElementById('res-base');
+    const resTotal = document.getElementById('res-total');
+    const candidatesEl = document.getElementById('est-candidates');
+
+    function val(id) {
+      const n = Number(els[id].value);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function compute() {
+      const days = val('est-days') || 30;
+      const daily =
+        val('act-web-h') * val('act-web-r') +
+        val('act-hd-h') * val('act-hd-r') +
+        val('act-4k-h') * val('act-4k-r') +
+        val('act-meet-h') * val('act-meet-r');
+      const base = daily * days + val('est-other');
+      const total = base * (1 + val('est-margin') / 100);
+
+      resBase.textContent = `${base.toFixed(1)} GB`;
+      resTotal.textContent = `${total.toFixed(1)} GB`;
+
+      const budgetVal = els['est-budget'].value.trim();
+      const budget = budgetVal === '' ? Infinity : val('est-budget');
+
+      const matched = candidatePlans
+        .filter((p) => p.allowanceGB >= total && (p.monthlyCostRaw ?? Infinity) <= budget)
+        .sort((a, b) => (a.monthlyCostRaw ?? 99999) - (b.monthlyCostRaw ?? 99999))
+        .slice(0, 6);
+
+      if (matched.length === 0) {
+        candidatesEl.innerHTML =
+          '<div class="notice-box">当前估算额度或月预算上限下，没有完全匹配的“明确月重置”历史记录。建议适当放宽月预算、调低安全余量或前往 <a href="/plans/">套餐对比表</a> 查看全部周期记录。</div>';
+        return;
+      }
+
+      candidatesEl.innerHTML = matched
+        .map(
+          (p) => `<div class="candidate-item">
+            <div>
+              <a href="/brands/${esc(p.brandSlug)}/"><strong>${esc(p.brandName)}</strong></a> · ${esc(p.name)}
+              <span class="badge badge-blue">${esc(p.billingCycle)}</span>
+            </div>
+            <div class="candidate-meta">
+              <span>额度：${p.allowanceGB} GB/月</span>
+              <span>整期参考：${esc(p.rawPrice)}</span>
+              <span>折合月均：${esc(p.monthlyCostDisplay)}</span>
+              <span>每GB：${esc(p.costPerGBDisplay)}</span>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    ids.forEach((id) => {
+      els[id].addEventListener('input', compute);
+    });
+    compute();
+  })();
+</script>
+
+<style>
+  .estimator-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .estimator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .activity-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .activity-row label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-title);
+    margin-bottom: 5px;
+  }
+  .activity-row input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: var(--ink-title);
+  }
+  .result-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .kpi-box {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--ice-bg);
+    border: 1px solid var(--border-line);
+  }
+  .kpi-primary {
+    background: var(--brand-blue-soft);
+    border-color: #B7CCF0;
+  }
+  .kpi-label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  .kpi-val {
+    display: block;
+    font-size: 1.55rem;
+    color: var(--ink-title);
+    margin-top: 4px;
+  }
+  .result-note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  .candidates-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  :global(.candidate-item) {
+    padding: 12px 14px;
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    background: var(--ice-bg);
+  }
+  :global(.candidate-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  @media (max-width: 920px) {
+    .estimator-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .activity-row,
+    .result-kpis {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

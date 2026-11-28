@@ -1,0 +1,99 @@
+---
+import Layout from '../../components/Layout.astro';
+import CloudNetworkSvg from '../../components/CloudNetworkSvg.astro';
+import { getAllBrands } from '../../data/catalog';
+
+const brandsWithRegionEvidence = getAllBrands().filter(
+  (b) => !b.regionsSummary.startsWith('没有可确认的现行节点清单')
+);
+---
+
+<Layout
+  title="云机场全球节点与地区网络研究 - 云机场"
+  description="解析香港、日本、新加坡、美国、台湾、韩国及欧洲等常见节点地区的特征、出口IP归属边界及历史面板记录局限。"
+  canonicalPath="/regions/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '全球节点', url: '/regions/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">全球节点</span>
+      </nav>
+
+      <span class="eyebrow">全球节点与地区研究</span>
+      <h1>云机场全球节点与地区网络研究</h1>
+      <p class="section-desc" style="margin-bottom: 24px;">
+        节点地区的命名并不等同于物理服务器位置或原生住宅 IP 归属。本页面整理常见地区节点的网络特性、核对方法以及 18 家品牌档案中的历史节点证据边界。
+      </p>
+
+      <div class="card" style="margin-bottom: 28px;">
+        <CloudNetworkSvg
+          variant="topology"
+          caption="概念拓扑图：节点地区名称通常对应末端落地出口，而连接质量同时受入口与跨境中转影响。"
+        />
+      </div>
+
+      <h2>如何判断云机场的节点地区信息是否可靠？</h2>
+      <div class="grid grid-3" style="margin-bottom: 32px;">
+        <div class="card">
+          <h3>1. 区分“历史截图”与“现行列表”</h3>
+          <p>第三方测评或面板截图仅代表记录当日（如 2026-10）的在线情况，节点会随供应商调度随时增减。</p>
+        </div>
+        <div class="card">
+          <h3>2. 区分“地区名称”与“出口IP归属”</h3>
+          <p>部分标注为某地区的节点可能采用广播 IP 或 Anycast 路由，实际地理库识别与目标平台风控结果可能不一致。</p>
+        </div>
+        <div class="card">
+          <h3>3. 核对套餐等级限制</h3>
+          <p>部分服务商对入门套餐与高阶/商业套餐开放不同的节点池，下单前需确认所选档位是否包含目标地区。</p>
+        </div>
+      </div>
+
+      <h2>常见节点地区特征说明</h2>
+      <div class="grid grid-3" style="margin-bottom: 32px;">
+        <div class="card">
+          <h3>香港 / 台湾节点</h3>
+          <p>地理距离近，基础物理往返延迟较低，常用于日常网页检索与低时延交互。但香港出口在部分 AI 服务上受平台地区政策限制。</p>
+        </div>
+        <div class="card">
+          <h3>日本 / 新加坡 / 韩国节点</h3>
+          <p>亚太核心枢纽，兼顾较低延迟与较广的海外服务地区覆盖。不同本地运营商直连或绕行日本/新加坡的路径差异较大。</p>
+        </div>
+        <div class="card">
+          <h3>美国 / 英国 / 德国（欧洲）节点</h3>
+          <p>跨洋传输基础物理延迟通常显著高于亚太节点，适合需要特定欧美地区 IP 归属的办公、学习或 AI 工具场景。</p>
+        </div>
+      </div>
+
+      <h2>品牌档案中的历史节点记录边界</h2>
+      <p class="section-desc" style="margin-bottom: 16px;">
+        以下仅列出在 2026-11-27 收集的公开资料中明确出现过具体历史节点数量记录的品牌；其余品牌在当前公开资料中未提供可确认的现行节点清单。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>历史节点记录摘要（非当前实时状态）</th>
+              <th>档案详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brandsWithRegionEvidence.map((b) => (
+              <tr>
+                <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                <td>{b.regionsSummary}</td>
+                <td><a href={`/brands/${b.slug}/#network`}>查看证据边界</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Layout>

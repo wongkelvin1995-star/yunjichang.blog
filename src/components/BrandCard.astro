@@ -1,0 +1,515 @@
+---
+import type { BrandProfile } from '../lib/types';
+
+interface Props {
+  brand: BrandProfile;
+  featured?: boolean;
+}
+
+const { brand, featured = false } = Astro.props;
+
+const orderLabel = String(brand.displayOrder).padStart(2, '0');
+const monogram = brand.name.slice(0, 1).toUpperCase();
+const brandUrl = `/brands/${brand.slug}/`;
+const englishName = brand.aliases[0] ?? '';
+
+const minAnnual = brand.minAnnual;
+const promo = brand.promoInfo;
+const speed = brand.speedtestInfo;
+const regionLabel =
+  brand.filterMeta.regions.length > 0
+    ? brand.filterMeta.regions.slice(0, 4).join(' / ')
+    : '详见品牌档案';
+const lineLabel =
+  brand.filterMeta.lineTypes.length > 0
+    ? brand.filterMeta.lineTypes.slice(0, 2).join(' · ')
+    : `${brand.recordCount} 条历史报价`;
+---
+
+<article class={`card card-hover brand-max-card ${featured ? 'brand-max-featured' : ''}`}>
+  <!-- 1-3: 序号 + Logo占位 + 中英文名称 + 定位 -->
+  <header class="bm-header">
+    <div class="bm-ident">
+      <div class="bm-logo-wrap" aria-hidden="true">
+        <span class="bm-monogram">{monogram}</span>
+        <span class="bm-order-chip">{orderLabel}</span>
+      </div>
+      <div class="bm-titles">
+        <div class="bm-name-row">
+          <h3 class="bm-title">
+            <a href={brandUrl}>{brand.name}</a>
+          </h3>
+        </div>
+        {englishName && <div class="bm-en">{englishName}</div>}
+        <div class="bm-positioning">{brand.cardPositioning}</div>
+      </div>
+    </div>
+    <span class={`badge ${featured ? 'badge-blue' : 'badge-muted'}`}>
+      #{orderLabel}
+    </span>
+  </header>
+
+  <!-- 5: 80-120字独立品牌介绍 -->
+  <p class="bm-intro">{brand.cardIntro}</p>
+
+  <!-- 6-7: 蓝色渐变价格模块（28-36px 大字号折月价格 + 对应年付套餐与整期金额） -->
+  <div class="bm-price-box">
+    {minAnnual ? (
+      <>
+        <div class="bm-price-top">
+          <span class="bm-price-tag">历史年付折月参考</span>
+          <span class="bm-price-plan">{minAnnual.planName}</span>
+        </div>
+        <div class="bm-price-main">
+          <span class="bm-currency">¥</span>
+          <span class="bm-price-num num">{minAnnual.monthlyEquivalentFormatted}</span>
+          <span class="bm-price-unit">/月</span>
+        </div>
+        <div class="bm-price-sub">
+          年付整期：<strong>¥{minAnnual.annualPrice.toFixed(2)}/年</strong> · {minAnnual.rawAllowance}（{minAnnual.resetRuleLabel}）
+        </div>
+      </>
+    ) : (
+      <div class="bm-price-fallback">
+        <span class="bm-price-tag">年付参考</span>
+        <div class="bm-price-fallback-text">年付价格请咨询客服</div>
+      </div>
+    )}
+  </div>
+
+  <!-- 8-9: 2x2 品牌特色数据区域 -->
+  <div class="bm-metrics-grid">
+    <div class="bm-metric-cell">
+      <span class="bm-metric-label">月度流量范围</span>
+      <strong class="bm-metric-val">{brand.monthlyTrafficRange}</strong>
+    </div>
+    <div class="bm-metric-cell">
+      <span class="bm-metric-label">付款周期</span>
+      <strong class="bm-metric-val">{brand.serviceFeatureTag}</strong>
+    </div>
+    <div class="bm-metric-cell">
+      <span class="bm-metric-label">公开节点地区</span>
+      <strong class="bm-metric-val">{regionLabel}</strong>
+    </div>
+    <div class="bm-metric-cell">
+      <span class="bm-metric-label">线路与档案</span>
+      <strong class="bm-metric-val">{lineLabel}</strong>
+    </div>
+  </div>
+
+  <!-- 10: 4项绿色对勾核心优势 -->
+  <ul class="bm-advantages" aria-label={`${brand.name}核心优势`}>
+    {brand.coreAdvantages.map((adv) => (
+      <li>
+        <span class="bm-check" aria-hidden="true">✓</span>
+        <span>{adv}</span>
+      </li>
+    ))}
+  </ul>
+
+  <!-- 11: 浅金色优惠券区域 -->
+  <div class="bm-promo-box">
+    {promo.code ? (
+      <>
+        <div class="bm-promo-row">
+          <div class="bm-promo-left">
+            <span class="bm-promo-badge">{promo.statusLabel}</span>
+            <code class="bm-promo-code">{promo.code}</code>
+          </div>
+          <button
+            type="button"
+            class="bm-copy-btn"
+            data-copy-code={promo.code}
+            aria-label={`复制 ${brand.name} 优惠码 ${promo.code}`}
+          >
+            复制优惠码
+          </button>
+        </div>
+        <div class="bm-promo-meta">
+          <span>{promo.discountText}</span> · <span>{promo.applicablePlans}</span>
+          {promo.validPeriod && <span> · {promo.validPeriod}</span>}
+        </div>
+      </>
+    ) : (
+      <div class="bm-promo-empty">
+        <span class="bm-promo-badge">{promo.statusLabel}</span>
+        <span>优惠活动请咨询品牌客服</span>
+      </div>
+    )}
+  </div>
+
+  <!-- 12: 浅蓝色轻量化节点测速与网络状态 -->
+  <div class="bm-speed-box">
+    <div class="bm-speed-top">
+      <span class="bm-speed-title">节点实测状态</span>
+      <span class="bm-speed-status">{speed.statusText}</span>
+    </div>
+    <div class="bm-speed-meta">
+      {speed.hasRealTest ? (
+        <span>
+          节点：{speed.nodeLabel} · 下载 {speed.downloadMbps} Mbps · 延迟 {speed.latencyMs} ms · {speed.testedAt}
+        </span>
+      ) : (
+        <span>
+          {speed.candidateRegions.length > 0
+            ? `候选地区：${speed.candidateRegions.slice(0, 4).join('、')} · `
+            : ''}
+          {speed.note}
+        </span>
+      )}
+    </div>
+  </div>
+
+  <!-- 13-14: 探索品牌详情 + 购买入口按钮 -->
+  <div class="bm-actions">
+    <a class="btn btn-primary btn-sm" href={brandUrl}>探索品牌详情</a>
+    <a
+      class="btn btn-secondary btn-sm"
+      href={brand.affiliateUrl}
+      target="_blank"
+      rel="sponsored nofollow noopener"
+      title={`在新窗口打开 ${brand.name} 购买入口（含推广关系）`}
+    >
+      购买入口 ↗
+    </a>
+  </div>
+</article>
+
+<style>
+  .brand-max-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #D4E3FA;
+    background: #FFFFFF;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .brand-max-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(23, 77, 206, 0.11);
+    border-color: #9EC0F7;
+  }
+  .brand-max-featured {
+    border-color: #A6C6FA;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+  }
+
+  .bm-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .bm-ident {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+  .bm-logo-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .bm-monogram {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #174DCE 0%, #2F6DF6 100%);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 10px rgba(23, 77, 206, 0.2);
+  }
+  .bm-order-chip {
+    position: absolute;
+    bottom: -5px;
+    right: -6px;
+    background: #102342;
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 999px;
+    border: 1.5px solid #FFFFFF;
+    line-height: 1.2;
+  }
+  .bm-titles {
+    min-width: 0;
+  }
+  .bm-title {
+    margin: 0;
+    font-size: 1.16rem;
+    line-height: 1.28;
+    color: #0F2B5B;
+  }
+  .bm-title a {
+    color: #0F2B5B;
+    text-decoration: none;
+  }
+  .bm-title a:hover {
+    color: var(--brand-blue);
+    text-decoration: underline;
+  }
+  .bm-en {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+  .bm-positioning {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #174DCE;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  .bm-intro {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--ink-body);
+  }
+
+  /* 蓝色渐变价格模块 */
+  .bm-price-box {
+    background: linear-gradient(135deg, #0F399E 0%, #1E5CE6 100%);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .bm-price-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    opacity: 0.92;
+  }
+  .bm-price-tag {
+    background: rgba(255, 255, 255, 0.16);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .bm-price-plan {
+    font-weight: 600;
+    text-align: right;
+  }
+  .bm-price-main {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    margin-top: 4px;
+  }
+  .bm-currency {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .bm-price-num {
+    font-size: 2rem;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .bm-price-unit {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .bm-price-sub {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    opacity: 0.92;
+  }
+  .bm-price-fallback-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  /* 2x2 品牌特色数据区域 */
+  .bm-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .bm-metric-cell {
+    background: #F4F8FF;
+    border: 1px solid #E1ECFC;
+    border-radius: 9px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .bm-metric-label {
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+  }
+  .bm-metric-val {
+    font-size: 0.82rem;
+    color: var(--ink-title);
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  /* 绿色对勾核心优势 */
+  .bm-advantages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.84rem;
+    color: var(--ink-body);
+  }
+  .bm-advantages li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.42;
+  }
+  .bm-check {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background: #DCFCE7;
+    color: #15803D;
+    font-weight: 800;
+    font-size: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  /* 浅金色优惠券区域 */
+  .bm-promo-box {
+    background: #FFF9E8;
+    border: 1px solid #F3DCA2;
+    border-radius: 10px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .bm-promo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bm-promo-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .bm-promo-badge {
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: #8A5300;
+    background: #FCEEC9;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .bm-promo-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #6B3F00;
+    background: #FFFFFF;
+    border: 1px dashed #DFB456;
+    padding: 1px 7px;
+    border-radius: 6px;
+  }
+  .bm-copy-btn {
+    flex-shrink: 0;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 7px;
+    border: 1px solid #DFB456;
+    background: #FFFFFF;
+    color: #7C4A00;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .bm-copy-btn:hover {
+    background: #FEF3C7;
+  }
+  .bm-promo-meta {
+    font-size: 0.76rem;
+    color: #7C5821;
+    line-height: 1.4;
+  }
+  .bm-promo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #7C5821;
+  }
+
+  /* 浅蓝色节点测速区域 */
+  .bm-speed-box {
+    background: #EEF5FF;
+    border: 1px solid #D3E3FC;
+    border-radius: 10px;
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .bm-speed-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+  .bm-speed-title {
+    font-weight: 700;
+    color: #163E8C;
+  }
+  .bm-speed-status {
+    font-weight: 700;
+    color: #475569;
+    background: #FFFFFF;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    font-size: 0.72rem;
+  }
+  .bm-speed-meta {
+    font-size: 0.75rem;
+    color: var(--ink-body);
+    line-height: 1.4;
+  }
+
+  /* 底部按钮对齐 */
+  .bm-actions {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .bm-actions .btn {
+    width: 100%;
+    text-align: center;
+    padding: 9px 10px;
+  }
+</style>

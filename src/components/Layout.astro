@@ -1,0 +1,763 @@
+---
+import '../styles/global.css';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  ogType = 'website',
+  breadcrumbs = [],
+  schemas = [],
+} = Astro.props;
+
+const siteOrigin = 'https://yunjichang.blog';
+const resolvedPath = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = `${siteOrigin}${resolvedPath}`;
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: '首页', href: '/' },
+  { label: '品牌档案', href: '/brands/' },
+  { label: '套餐对比', href: '/plans/' },
+  { label: '全球节点', href: '/regions/' },
+  { label: '网络研究', href: '/research/' },
+  { label: '应用场景', href: '/scenarios/' },
+  { label: '决策工具', href: '/tools/' },
+];
+
+function isNavActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: `${siteOrigin}${item.url}`,
+        })),
+      }
+    : null;
+
+const allSchemas = [...schemas, ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="云机场" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteOrigin}/og-cover.svg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-logo" href="/" aria-label="云机场首页">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#174DCE" />
+            <path d="M21 41h22a9 9 0 0 0 1.4-17.9A12 12 0 0 0 21.4 20 8.5 8.5 0 0 0 21 41Z" fill="#FFFFFF" />
+            <circle cx="24" cy="33" r="2.5" fill="#174DCE" />
+            <circle cx="34" cy="28" r="2.5" fill="#11B8AD" />
+            <circle cx="42" cy="34" r="2.5" fill="#174DCE" />
+            <path d="M24 33 L34 28 L42 34" stroke="#174DCE" stroke-width="1.8" fill="none" />
+          </svg>
+          <span class="brand-wordmark">
+            <strong>云机场</strong>
+            <small>Cloud Network Insights</small>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class={`nav-link ${isNavActive(item.href) ? 'is-active' : ''}`}
+              aria-current={isNavActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="open-search-btn"
+            aria-label="打开全站搜索"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <span class="search-btn-label">搜索</span>
+          </button>
+
+          <a class="icon-btn" href="/account/" title="本地收藏与对比记录">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+            <span class="account-btn-label">收藏</span>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="open-mobile-menu"
+            aria-label="打开导航菜单"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+      <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="移动端导航">
+        <div class="mobile-drawer-head">
+          <strong>导航栏目</strong>
+          <button type="button" class="icon-btn" id="close-mobile-menu" aria-label="关闭菜单">✕</button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="移动导航">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class={`mobile-nav-link ${isNavActive(item.href) ? 'is-active' : ''}`}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a href="/search/" class="mobile-nav-link">站内搜索</a>
+          <a href="/account/" class="mobile-nav-link">本地收藏与对比</a>
+          <a href="/methodology/" class="mobile-nav-link">资料方法</a>
+          <a href="/disclosure/" class="mobile-nav-link">推广关系披露</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-dialog" class="search-modal" hidden>
+      <div class="search-modal-backdrop" id="search-modal-backdrop"></div>
+      <div class="search-modal-panel" role="dialog" aria-modal="true" aria-label="搜索品牌与专题">
+        <div class="search-input-row">
+          <label for="global-search-input" class="sr-only">搜索品牌名称、别名或研究专题</label>
+          <input
+            id="global-search-input"
+            type="search"
+            placeholder="输入品牌名、别名或专题（如：灵动云、FlashLeap、年付、AI）..."
+            autocomplete="off"
+          />
+          <button type="button" class="btn btn-secondary btn-sm" id="close-search-btn">Esc 关闭</button>
+        </div>
+        <div id="global-search-results" class="search-results" role="listbox" aria-label="搜索结果">
+          <p class="search-hint">输入关键词开始检索 34 家品牌档案与专题文章，支持方向键 ↑↓ 选择、Enter 打开。</p>
+        </div>
+        <div class="search-modal-foot">
+          <a href="/search/">前往完整搜索页 →</a>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-title">云机场 · Cloud Network Insights</div>
+            <p>
+              专注于全球云端网络服务研究、34家机场品牌历史档案整理与订阅成本分析的独立内容平台。我们区分公开历史记录、编辑分析与已验证事实，不虚构测速与用户评价。
+            </p>
+            <p class="footer-note">资料基准日：2026-11-28 · 域名：yunjichang.blog</p>
+          </div>
+
+          <div>
+            <div class="footer-heading">核心栏目</div>
+            <ul class="footer-list">
+              <li><a href="/">首页总览</a></li>
+              <li><a href="/brands/">34家品牌档案</a></li>
+              <li><a href="/plans/">491条套餐对比</a></li>
+              <li><a href="/regions/">全球节点研究</a></li>
+              <li><a href="/research/">网络研究中心</a></li>
+              <li><a href="/scenarios/">应用场景指南</a></li>
+              <li><a href="/tools/data-estimator/">流量估算计算器</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">研究专题</div>
+            <ul class="footer-list">
+              <li><a href="/research/cloud-network-basics/">云机场与VPN区别</a></li>
+              <li><a href="/research/network-architecture/">直连、中转与专线</a></li>
+              <li><a href="/research/network-quality/">网络质量六项指标</a></li>
+              <li><a href="/research/subscription-cost/">订阅成本与每GB公式</a></li>
+              <li><a href="/research/data-allowance/">流量重置与倍率规则</a></li>
+              <li><a href="/research/device-compatibility/">设备与客户端兼容</a></li>
+              <li><a href="/research/service-terms/">购买前条款核验</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">透明与治理</div>
+            <ul class="footer-list">
+              <li><a href="/methodology/">资料来源与评估方法</a></li>
+              <li><a href="/updates/">资料更新与纠错记录</a></li>
+              <li><a href="/faq/">常见问题 FAQ</a></li>
+              <li><a href="/about/">关于云机场</a></li>
+              <li><a href="/disclosure/">推广关系与利益披露</a></li>
+              <li><a href="/privacy/">隐私政策</a></li>
+              <li><a href="/terms/">使用条款与免责说明</a></li>
+              <li><a href="/sitemap.xml">站点地图 (XML)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 云机场 (yunjichang.blog). 仅作信息研究与订阅决策参考，不构成官方报价承诺。</span>
+          <span><a href="/disclosure/">含部分推广链接（已标注并披露）</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const searchBtn = document.getElementById('open-search-btn');
+        const closeSearchBtn = document.getElementById('close-search-btn');
+        const searchModal = document.getElementById('search-dialog');
+        const searchBackdrop = document.getElementById('search-modal-backdrop');
+        const searchInput = document.getElementById('global-search-input');
+        const searchResults = document.getElementById('global-search-results');
+
+        const mobileOpen = document.getElementById('open-mobile-menu');
+        const mobileClose = document.getElementById('close-mobile-menu');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+
+        let indexCache = null;
+        let activeIdx = -1;
+
+        async function loadIndex() {
+          if (indexCache) return indexCache;
+          try {
+            const res = await fetch('/search-index.json');
+            if (res.ok) {
+              indexCache = await res.json();
+            }
+          } catch (e) {
+            indexCache = [];
+          }
+          return indexCache || [];
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        async function renderResults(query) {
+          const q = query.trim().toLowerCase();
+          activeIdx = -1;
+          if (!q) {
+            searchResults.innerHTML =
+              '<p class="search-hint">输入关键词开始检索 34 家品牌档案与专题文章，支持方向键 ↑↓ 选择、Enter 打开。</p>';
+            return;
+          }
+          const items = await loadIndex();
+          const matched = items
+            .filter((item) => {
+              const hay = `${item.title} ${(item.aliases || []).join(' ')} ${item.summary} ${item.category}`.toLowerCase();
+              return hay.includes(q);
+            })
+            .slice(0, 10);
+
+          if (matched.length === 0) {
+            searchResults.innerHTML =
+              '<p class="search-hint">未找到与“' +
+              escapeHtml(query) +
+              '”相关的品牌或专题。请尝试品牌简称（如：灵动云、飞V、Sogo）或主题词（如：年付、流量、AI）。</p>';
+            return;
+          }
+
+          searchResults.innerHTML = matched
+            .map(
+              (item, idx) =>
+                `<a href="${escapeHtml(item.url)}" class="search-result-item" role="option" data-idx="${idx}">
+                  <div class="search-result-top">
+                    <strong>${escapeHtml(item.title)}</strong>
+                    <span class="badge badge-blue">${escapeHtml(item.category)}</span>
+                  </div>
+                  <div class="search-result-desc">${escapeHtml(item.summary)}</div>
+                </a>`
+            )
+            .join('');
+        }
+
+        function openSearch() {
+          if (!searchModal) return;
+          searchModal.hidden = false;
+          loadIndex();
+          setTimeout(() => searchInput && searchInput.focus(), 20);
+        }
+
+        function closeSearch() {
+          if (!searchModal) return;
+          searchModal.hidden = true;
+          searchBtn && searchBtn.focus();
+        }
+
+        function openMobile() {
+          if (!mobileDrawer) return;
+          mobileDrawer.hidden = false;
+          mobileOpen && mobileOpen.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMobile() {
+          if (!mobileDrawer) return;
+          mobileDrawer.hidden = true;
+          mobileOpen && mobileOpen.setAttribute('aria-expanded', 'false');
+        }
+
+        searchBtn && searchBtn.addEventListener('click', openSearch);
+        closeSearchBtn && closeSearchBtn.addEventListener('click', closeSearch);
+        searchBackdrop && searchBackdrop.addEventListener('click', closeSearch);
+
+        mobileOpen && mobileOpen.addEventListener('click', openMobile);
+        mobileClose && mobileClose.addEventListener('click', closeMobile);
+        mobileBackdrop && mobileBackdrop.addEventListener('click', closeMobile);
+
+        document.addEventListener('click', (e) => {
+          const copyBtn = e.target && e.target.closest ? e.target.closest('[data-copy-code]') : null;
+          if (!copyBtn) return;
+          const code = copyBtn.getAttribute('data-copy-code');
+          if (!code) return;
+          const origText = copyBtn.textContent;
+          function markCopied() {
+            copyBtn.textContent = '已复制 ✓';
+            setTimeout(() => {
+              copyBtn.textContent = origText;
+            }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(markCopied).catch(() => {
+              const ta = document.createElement('textarea');
+              ta.value = code;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (_) {}
+              document.body.removeChild(ta);
+              markCopied();
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+            markCopied();
+          }
+        });
+
+        searchInput &&
+          searchInput.addEventListener('input', (e) => {
+            renderResults(e.target.value);
+          });
+
+        searchInput &&
+          searchInput.addEventListener('keydown', (e) => {
+            const links = Array.from(searchResults.querySelectorAll('.search-result-item'));
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              if (links.length === 0) return;
+              activeIdx = (activeIdx + 1) % links.length;
+              links.forEach((el, i) => el.classList.toggle('is-focused', i === activeIdx));
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              if (links.length === 0) return;
+              activeIdx = (activeIdx - 1 + links.length) % links.length;
+              links.forEach((el, i) => el.classList.toggle('is-focused', i === activeIdx));
+            } else if (e.key === 'Enter' && activeIdx >= 0 && links[activeIdx]) {
+              e.preventDefault();
+              window.location.href = links[activeIdx].getAttribute('href');
+            }
+          });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (searchModal && !searchModal.hidden) closeSearch();
+            if (mobileDrawer && !mobileDrawer.hidden) closeMobile();
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openSearch();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+  }
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+    flex-shrink: 0;
+  }
+  .brand-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-wordmark strong {
+    font-size: 1.12rem;
+    color: var(--ink-title);
+  }
+  .brand-wordmark small {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.03em;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--ink-body);
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .nav-link:hover {
+    background: var(--ice-alt);
+    color: var(--brand-blue);
+  }
+  .nav-link.is-active {
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-line);
+    background: var(--surface-white);
+    color: var(--ink-title);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none !important;
+  }
+  .icon-btn:hover {
+    border-color: var(--brand-blue);
+    color: var(--brand-blue);
+  }
+  .mobile-menu-btn {
+    display: none;
+  }
+  @media (max-width: 1080px) {
+    .desktop-nav {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 480px) {
+    .search-btn-label,
+    .account-btn-label {
+      display: none;
+    }
+    .icon-btn {
+      padding: 0 10px;
+    }
+  }
+
+  /* Mobile Drawer */
+  .mobile-drawer[hidden],
+  .search-modal[hidden] {
+    display: none !important;
+  }
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .mobile-drawer-backdrop,
+  .search-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 35, 66, 0.45);
+  }
+  .mobile-drawer-panel {
+    position: relative;
+    z-index: 101;
+    width: min(320px, 86vw);
+    height: 100%;
+    background: var(--surface-white);
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: -8px 0 30px rgba(16, 35, 66, 0.16);
+  }
+  .mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-line);
+    margin-bottom: 14px;
+  }
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: var(--ink-title);
+    font-weight: 600;
+  }
+  .mobile-nav-link.is-active {
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue);
+  }
+
+  /* Search Modal */
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 64px 16px 24px;
+  }
+  .search-modal-panel {
+    position: relative;
+    z-index: 111;
+    width: min(680px, 100%);
+    background: var(--surface-white);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-line);
+    box-shadow: 0 20px 50px rgba(16, 35, 66, 0.22);
+    overflow: hidden;
+  }
+  .search-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-line);
+  }
+  .search-input-row input {
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid var(--border-line);
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 0.96rem;
+    color: var(--ink-title);
+  }
+  .search-results {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .search-hint {
+    margin: 8px 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+  :global(.search-result-item) {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    text-decoration: none !important;
+    color: var(--ink-body);
+  }
+  :global(.search-result-item:hover),
+  :global(.search-result-item.is-focused) {
+    background: var(--ice-bg);
+    border-color: var(--brand-blue);
+  }
+  :global(.search-result-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--ink-title);
+    margin-bottom: 4px;
+  }
+  :global(.search-result-desc) {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+  .search-modal-foot {
+    padding: 10px 16px;
+    background: var(--ice-bg);
+    border-top: 1px solid var(--border-line);
+    text-align: right;
+    font-size: 0.88rem;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--ink-title);
+    color: #CBD5E1;
+    padding: 56px 0 32px;
+    margin-top: 40px;
+  }
+  .site-footer a {
+    color: #E2E8F0;
+  }
+  .site-footer a:hover {
+    color: #FFFFFF;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .footer-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+  }
+  .footer-note {
+    font-size: 0.85rem;
+    color: #94A3B8;
+  }
+  .footer-heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+  }
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  .footer-bottom {
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: #94A3B8;
+  }
+</style>

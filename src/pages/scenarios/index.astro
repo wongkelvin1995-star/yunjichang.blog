@@ -1,0 +1,81 @@
+---
+import Layout from '../../components/Layout.astro';
+import { SITE_ARTICLES } from '../../data/articles';
+
+const scenarioArticles = SITE_ARTICLES.filter((a) => a.category === 'scenarios');
+---
+
+<Layout
+  title="云机场应用场景与网络需求指南 - 云机场"
+  description="针对AI工具、4K高清视频、远程办公、外贸协作与学术科研等典型场景，分析网络质量指标、地区条件与月度流量需求。"
+  canonicalPath="/scenarios/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '应用场景', url: '/scenarios/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">应用场景</span>
+      </nav>
+
+      <span class="eyebrow">按需求匹配网络方案</span>
+      <h1>云机场应用场景与网络需求指南</h1>
+      <p class="section-desc" style="margin-bottom: 28px;">
+        不同使用场景对带宽、延迟、地区出口与流量额度的敏感度截然不同。先明确主要用途，再结合 <a href="/tools/data-estimator/">流量估算计算器</a> 规划预算。
+      </p>
+
+      <div class="grid grid-3" style="margin-bottom: 32px;">
+        {scenarioArticles.map((article) => (
+          <article class="card card-hover" style="display:flex; flex-direction:column; gap:10px;">
+            <span class="badge badge-teal">{article.categoryLabel}</span>
+            <h2 style="font-size:1.15rem; margin:0;">
+              <a href={article.url} style="color:var(--ink-title);">{article.h1}</a>
+            </h2>
+            <p style="font-size:0.93rem; flex:1; margin:0;">{article.summary}</p>
+            <a href={article.url} class="btn btn-primary btn-sm">查看场景指南 →</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="card">
+        <h2>不同用户群体的关注重点</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>典型用户需求</th>
+                <th>核心敏感指标</th>
+                <th>建议优先核对项</th>
+                <th>推荐工具/专题</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI 办公与编程（ChatGPT / Claude / Gemini）</strong></td>
+                <td>出口 IP 地区、连接稳定性</td>
+                <td>目标 AI 平台支持的地区政策与账号资格</td>
+                <td><a href="/scenarios/ai/">AI 场景指南</a></td>
+              </tr>
+              <tr>
+                <td><strong>高清视频与流媒体（YouTube / 4K）</strong></td>
+                <td>晚高峰吞吐量、月度流量总额</td>
+                <td>码率换算与节点流量倍率</td>
+                <td><a href="/scenarios/video/">视频流量指南</a></td>
+              </tr>
+              <tr>
+                <td><strong>跨境办公、外贸、留学与科研</strong></td>
+                <td>低丢包、低抖动、多设备兼容</td>
+                <td>同时在线设备数与服务稳定性边界</td>
+                <td><a href="/scenarios/work-study/">办公学习指南</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

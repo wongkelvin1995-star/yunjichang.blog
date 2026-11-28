@@ -1,0 +1,27 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout
+  title="页面未找到 (404) - 云机场"
+  description="抱歉，您访问的页面不存在或已迁移。请返回云机场首页或浏览34家品牌档案。"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container article-container">
+      <div class="card" style="text-align: center; padding: 48px 24px;">
+        <span class="eyebrow">HTTP 404</span>
+        <h1>页面未找到</h1>
+        <p style="max-width: 520px; margin: 0 auto 24px;">
+          您请求的 URL 不存在。请检查地址拼写，或通过下方入口继续浏览云机场品牌档案与研究专题。
+        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+          <a href="/" class="btn btn-primary">返回首页</a>
+          <a href="/brands/" class="btn btn-secondary">34家品牌档案</a>
+          <a href="/plans/" class="btn btn-secondary">套餐对比</a>
+          <a href="/search/" class="btn btn-secondary">站内搜索</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
