@@ -33,14 +33,14 @@ function renderInline(text: string, hasSources: boolean): string {
     }
   );
 
-  // Internal source references like [S01], [S02]
+  // Internal source references like [S01], [S02] -> clean footnote [1], [2]
   if (hasSources) {
     out = out.replace(
-      /\[(S\d{1,2})\]/g,
-      '<sup><a href="#sources" class="sref-link" title="查看文末资料来源 [$1]">[$1]</a></sup>'
+      /\[S0?(\d{1,2})\]/gi,
+      '<sup><a href="#sources" class="sref-link" title="查看文末参考资料">[$1]</a></sup>'
     );
   } else {
-    out = out.replace(/\[S\d{1,2}\]/g, '');
+    out = out.replace(/\[S\d{1,2}\]/gi, '');
   }
 
   return out;

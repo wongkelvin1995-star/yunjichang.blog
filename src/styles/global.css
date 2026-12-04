@@ -27,20 +27,29 @@
   --shadow-hover: 0 10px 26px rgba(23, 77, 206, 0.09);
   --container-max: 1280px;
   --article-max: 800px;
-  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
-  --text-body: clamp(0.9375rem, 0.25vw + 0.875rem, 1.0625rem);
-  --text-caption: 0.875rem;
-  --text-h1: clamp(1.625rem, 2.2vw + 1rem, 2.5rem);
-  --text-h2: clamp(1.3125rem, 1.2vw + 0.95rem, 1.875rem);
-  --text-h3: clamp(1.0625rem, 0.6vw + 0.92rem, 1.375rem);
-  --lh-body: 1.8;
-  --lh-heading: 1.35;
-  --space-paragraph: 1rem;
+  --text-body: 16px;
+  --text-caption: 14px;
+  --text-h1: 36px;
+  --text-h2: 27px;
+  --text-h3: 21px;
+  --lh-body: 1.85;
+  --lh-heading: 1.38;
+  --space-paragraph: 1.05rem;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-body: 15px;
+    --text-h1: 28px;
+    --text-h2: 23px;
+    --text-h3: 19px;
+  }
 }
 
 *,
@@ -153,7 +162,24 @@ p {
 
 strong,
 b {
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
+}
+
+body,
+article,
+.article-body,
+.article-content,
+.prose,
+.doc-section,
+.brand-max-card,
+.card,
+.site-header,
+.site-nav,
+.site-footer,
+.brand-sidebar,
+.search-results,
+.faq-item {
+  font-family: var(--font-sans);
 }
 
 code,

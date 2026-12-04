@@ -326,6 +326,23 @@ function parseSourceRefs(ch36: string): SourceRef[] {
   const lines = ch36.split(/\r?\n/);
   for (const line of lines) {
     const trimmed = line.trim();
+    if (trimmed.startsWith('|')) {
+      const cells = trimmed.split('|').map((c) => c.trim());
+      if (cells.length >= 4 && /^S\d+$/i.test(cells[1])) {
+        const refId = cells[1].toUpperCase();
+        const srcCell = cells[2];
+        const dateNote = cells[3] || '';
+        const factNote = cells[4] || '';
+        const note = [dateNote, factNote].filter(Boolean).join('；');
+        const m = srcCell.match(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/);
+        if (m) {
+          refs.push({ label: `[${refId}] ${m[1].trim()}`, url: m[2].trim(), note });
+        } else {
+          refs.push({ label: `[${refId}] ${srcCell}`, url: '', note });
+        }
+      }
+      continue;
+    }
     if (!trimmed.startsWith('- ') && !trimmed.startsWith('[S')) continue;
     const m = trimmed.match(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)(.*)/);
     if (m) {

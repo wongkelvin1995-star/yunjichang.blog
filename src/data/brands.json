@@ -880,7 +880,53 @@
           "answer": "委托方提供的[推广入口](https://varnexa.lingdongaff.com/#/?code=veW0Ycp3)；可能产生推广佣金，先核对实际订单。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 委托方本轮推广链接与此前客服说明",
+          "url": "",
+          "note": "2026-11-28；含本次委托方更新；AFF、补偿券、Clash 最新情报统一通过官方客服咨询"
+        },
+        {
+          "label": "[2] 机场优选：灵动云套餐资料",
+          "url": "https://jichangyouxuan.blog/airports/lingdongyun/",
+          "note": "资料称2026-10-31截图整理；29条报价、重置包、线路宣传、定制及支付参考"
+        },
+        {
+          "label": "[3] 机场知识手册：灵动云",
+          "url": "https://jichangzhishi.org/reviews/lingdongyun",
+          "note": "2026-09-27价目，页面2026-11更新；部分周期价格、容量、协议差异"
+        },
+        {
+          "label": "[4] 机场推荐：灵动云",
+          "url": "https://jichangtuijian1.com/pianyijichang/lingdongyun",
+          "note": "页面称2026-11-10核对后台；部分周期价格、优惠、客户端及支付和售后限制"
+        },
+        {
+          "label": "[5] 机场实测：灵动云",
+          "url": "https://www.jichangshice.com.cn/airports/lingdongyun/",
+          "note": "2026-10-21节点记录、10-23测速，页面11-08更新；四地区速度延迟、57节点记录、穿云不同口径、晚高峰归属疑点"
+        },
+        {
+          "label": "[6] 灵动云套餐选购介绍",
+          "url": "https://www.lingdongyun.site/guides/plan-selection/",
+          "note": "2026-10-17；产品形态与品牌公开介绍；非企业登记验证"
+        },
+        {
+          "label": "[7] 免梯指数：灵动云资料",
+          "url": "https://mianfeitizi.cc/airports/lingdongyun",
+          "note": "2026-10公开页面；¥620定制的不同旧记录、不同开业年份说法"
+        },
+        {
+          "label": "[8] 知路：灵动云",
+          "url": "https://zhilu.info/serve/airport/lingdongyun",
+          "note": "2026-07-21检测图，11月仍可检索；地区识别、优惠排除差异与历史资料（不作为现行 Clash 政策依据）"
+        },
+        {
+          "label": "[9] 本次指定入口根域",
+          "url": "https://varnexa.lingdongaff.com/",
+          "note": "2026-11-28访问；返回线路检测页，无可读结算表"
+        }
+      ]
     },
     {
       "brandId": "twilight",
@@ -9154,7 +9200,28 @@
           "answer": "本轮指定[推广入口](https://vip05.xdmaffvip.com/#/?code=8OfXD5OF)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://jichangdiaocha.world/services/xingdaomeng/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "guangsuyun",
@@ -9860,7 +9927,28 @@
           "answer": "本轮指定[推广入口](https://mdlky.gsyaff.com/#/?code=F7n0RNQb)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/lightspeed/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "jilianyun",
@@ -10563,7 +10651,28 @@
           "answer": "本轮指定[推广入口](https://kdjhao.jlyvipaff.com/#/?code=CLXGwx9n)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/jilianyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "guangnianti",
@@ -11170,7 +11279,28 @@
           "answer": "本轮指定[推广入口](https://ggmq.gntaff.com/#/?code=ntDL4Jt7)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/guangnianti/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "yuzhouyun",
@@ -12037,7 +12167,28 @@
           "answer": "本轮指定[推广入口](https://wzjc.yuzoucloud.cc/#/?code=5LyV2wPs)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/yuzhouyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "ermaoyun",
@@ -12693,7 +12844,28 @@
           "answer": "本轮指定[推广入口](https://waaa.2maoyunaff.cc/#/?code=eWzdVBUV)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/ermaoyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "yifanyun",
@@ -13534,7 +13706,28 @@
           "answer": "本轮指定[推广入口](https://wzjc.1flyunaff.cc/#/?code=6kvuXWSh)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/yifanyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "edgenova",
@@ -14168,7 +14361,28 @@
           "answer": "本轮指定[推广入口](https://work.edgenovaaff.cc/#/?code=nkZgzbw6)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangdiaocha.world/services/edgenova/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "kosing",
@@ -14825,7 +15039,28 @@
           "answer": "本轮指定[推广入口](https://work.kosingaff.com/#/?code=Ho0l8Dcm)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://fishnetwork.blog/providers/kexinyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "speedworld",
@@ -15711,7 +15946,28 @@
           "answer": "本轮指定[推广入口](https://work.speedworldaff.cc/#/?code=sRNgp64F)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://siilas.com/airport/sujie/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "kuaili",
@@ -16321,7 +16577,28 @@
           "answer": "本轮指定[推广入口](https://work.kuailicloud.cc/#/?code=Tmt2KQBn)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://fishnetwork.blog/providers/kuaili/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "liulianyun",
@@ -16954,7 +17231,28 @@
           "answer": "本轮指定[推广入口](https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://fishnetwork.blog/providers/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "shandianyun",
@@ -17260,7 +17558,28 @@
           "answer": "本轮指定[推广入口](https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/shandianyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "huanqiuyun",
@@ -17590,7 +17909,28 @@
           "answer": "本轮指定[推广入口](https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/huanqiuyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "shenxingyun",
@@ -18317,7 +18657,28 @@
           "answer": "本轮指定[推广入口](https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://jichangshice.com.cn/airports/shenxingyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     },
     {
       "brandId": "yunjieyun",
@@ -18647,7 +19008,28 @@
           "answer": "本轮指定[推广入口](https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx)，可能产生佣金。"
         }
       ],
-      "sourceRefs": []
+      "sourceRefs": [
+        {
+          "label": "[1] 用户本轮链接",
+          "url": "",
+          "note": "2026-11-28，指定AFF"
+        },
+        {
+          "label": "[2] 品牌专项资料",
+          "url": "https://www.jichangshice.com.cn/airports/yunjieyun/",
+          "note": "2026年历史记录，公开整理非本次独立测试"
+        },
+        {
+          "label": "[3] 机场实测套餐比较",
+          "url": "https://www.jichangshice.com.cn/compare/",
+          "note": "2026-10历史价格与差异记录"
+        },
+        {
+          "label": "[4] 11月品牌价目汇总",
+          "url": "https://colasaiko.github.io/tuijianjichang/brands/",
+          "note": "2026-11公开参考，适用其中列出的品牌"
+        }
+      ]
     }
   ],
   "totalBrands": 34,

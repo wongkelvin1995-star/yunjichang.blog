@@ -388,15 +388,19 @@ const brandSchemas = [
               <ul class="source-list">
                 {brand.sourceRefs.map((ref) => (
                   <li>
-                    <a
-                      href={ref.url}
-                      target="_blank"
-                      rel={ref.url === brand.affiliateUrl || ref.url.includes('#/?code=')
-                        ? 'sponsored nofollow noopener'
-                        : 'nofollow noopener noreferrer'}
-                    >
-                      {ref.label}
-                    </a>
+                    {ref.url ? (
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel={ref.url === brand.affiliateUrl || ref.url.includes('#/?code=')
+                          ? 'sponsored nofollow noopener'
+                          : 'nofollow noopener noreferrer'}
+                      >
+                        {ref.label}
+                      </a>
+                    ) : (
+                      <span>{ref.label}</span>
+                    )}
                     {ref.note && <span> — {ref.note}</span>}
                   </li>
                 ))}
