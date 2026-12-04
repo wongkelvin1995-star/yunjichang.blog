@@ -1,0 +1,17 @@
+---
+import { renderRichMarkdown } from '../lib/markdown';
+
+interface Props {
+  content: string;
+  label?: string;
+  hasSources?: boolean;
+}
+
+const { content, label, hasSources = true } = Astro.props;
+const trimmed = (content || '').trim();
+const needsBlockBreak = trimmed.startsWith('|') || /^[-*]\s+/.test(trimmed);
+const prefix = label ? (needsBlockBreak ? `**${label}：**\n\n` : `**${label}：**`) : '';
+const html = renderRichMarkdown(`${prefix}${trimmed}`.trim(), hasSources);
+---
+
+{html && <div class="rich-block" set:html={html} />}

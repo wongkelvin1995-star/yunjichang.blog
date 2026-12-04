@@ -129,10 +129,15 @@ describe('Brand dataset & AFF integrity (34 brands, 491 plans)', () => {
   it('preserves all 34 AFF URLs including hash and code parameter', () => {
     const brands = getAllBrands();
     const affPath = 'C:\\Users\\USERR\\Desktop\\MD\\00_全部机场推广链接汇总.md';
-    const affContent = fs.readFileSync(affPath, 'utf-8');
+    const affContent = fs.existsSync(affPath) ? fs.readFileSync(affPath, 'utf-8') : '';
+    const seen = new Set<string>();
     for (const b of brands) {
-      expect(b.affiliateUrl).toContain('#/?code=');
-      expect(affContent).toContain(b.affiliateUrl);
+      expect(b.affiliateUrl).toMatch(/^https:\/\/.+\/#\/\?code=[A-Za-z0-9]+$/);
+      expect(seen.has(b.affiliateUrl)).toBe(false);
+      seen.add(b.affiliateUrl);
+      if (affContent) {
+        expect(affContent).toContain(b.affiliateUrl);
+      }
     }
   });
 });

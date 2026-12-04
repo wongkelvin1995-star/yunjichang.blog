@@ -1,7 +1,9 @@
 ---
 import Layout from '../../components/Layout.astro';
+import RichText from '../../components/RichText.astro';
 import { getAllBrands } from '../../data/catalog';
 import { calculatePlanCost } from '../../lib/cost';
+import { renderRichMarkdown } from '../../lib/markdown';
 import type { BrandProfile } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -29,6 +31,7 @@ const computedPlans = brand.plans.map((p) => ({
 
 const orderLabel = String(brand.displayOrder).padStart(2, '0');
 const englishName = brand.aliases[0] ?? '';
+const hasSources = brand.sourceRefs.length > 0;
 
 const tocItems = [
   { id: 'intro', label: '01. 品牌深度介绍' },
@@ -167,7 +170,7 @@ const brandSchemas = [
           <section id="intro" class="card doc-section">
             <h2>01. 品牌深度介绍</h2>
             <p class="lead-callout">{brand.cardIntro}</p>
-            <p>{brand.summary}</p>
+            <RichText content={brand.summary} hasSources={hasSources} />
           </section>
 
           <!-- 02. 品牌历史与服务定位 -->
@@ -181,24 +184,24 @@ const brandSchemas = [
               <div><dt>常规月度流量</dt><dd>{brand.monthlyTrafficRange}</dd></div>
               <div><dt>付款周期特征</dt><dd>{brand.serviceFeatureTag}</dd></div>
             </dl>
-            <p><strong>品牌服务定位：</strong>{brand.cardPositioning}。{brand.positioning}</p>
-            <p><strong>成立与运营记录：</strong>{brand.foundedAndOps}</p>
+            <RichText label="品牌服务定位" content={`${brand.cardPositioning}。${brand.positioning}`} hasSources={hasSources} />
+            <RichText label="成立与运营记录" content={brand.foundedAndOps} hasSources={hasSources} />
           </section>
 
           <!-- 03. 核心优势与服务限制 -->
           <section id="advantages" class="card doc-section">
             <h2>03. 核心优势与服务限制</h2>
             <h3>核心优势摘要</h3>
-            <ul class="detail-check-list">
+            <ul class="detail-check-list" style="margin-bottom: 14px;">
               {brand.coreAdvantages.map((adv) => (
                 <li><span class="bm-check" aria-hidden="true">✓</span><span>{adv}</span></li>
               ))}
             </ul>
-            <p style="margin-top: 14px;"><strong>结构优势分析：</strong>{brand.strengths}</p>
-            <p><strong>服务限制与资料不足：</strong>{brand.weaknesses}</p>
+            <RichText label="结构优势分析" content={brand.strengths} hasSources={hasSources} />
+            <RichText label="服务限制与资料不足" content={brand.weaknesses} hasSources={hasSources} />
             {brand.diffAndLimits && (
               <div class="notice-box notice-warn" style="margin-top: 12px;">
-                <strong>版本与口径提示：</strong>{brand.diffAndLimits}
+                <RichText label="版本与口径提示" content={brand.diffAndLimits} hasSources={hasSources} />
               </div>
             )}
           </section>
@@ -213,16 +216,16 @@ const brandSchemas = [
                 ))}
               </div>
             )}
-            <p><strong>公开资料节点记录：</strong>{brand.regionsSummary || '暂无公开完整节点清单，购买前请向品牌面板或客服确认。'}</p>
-            <p class="muted-note">提示：公开历史快照中的节点地区仅作参考，不代表实时在线节点数量或出口 IP 归属保证。</p>
+            <RichText label="公开资料节点记录" content={brand.regionsSummary || '暂无公开完整节点清单，购买前请向品牌面板或客服确认。'} hasSources={hasSources} />
+            <p class="muted-note" style="margin-top: 10px;">提示：公开历史快照中的节点地区仅作参考，不代表实时在线节点数量或出口 IP 归属保证。</p>
           </section>
 
           <!-- 05. 网络线路与协议资料 -->
           <section id="network" class="card doc-section">
             <h2>05. 网络线路与协议资料</h2>
-            <p><strong>线路架构记录：</strong>{brand.architectureSummary}</p>
-            <p><strong>传输协议资料：</strong>{brand.protocolsSummary}</p>
-            <p><strong>一次性与流量规则：</strong>{brand.oneTimeSummary}</p>
+            <RichText label="线路架构记录" content={brand.architectureSummary} hasSources={hasSources} />
+            <RichText label="传输协议资料" content={brand.protocolsSummary} hasSources={hasSources} />
+            <RichText label="一次性与流量规则" content={brand.oneTimeSummary} hasSources={hasSources} />
           </section>
 
           <!-- 06. 完整套餐价格 -->
@@ -286,14 +289,14 @@ const brandSchemas = [
             ) : (
               <p>年付价格请咨询客服。</p>
             )}
-            <p><strong>套餐与性价比分析：</strong>{brand.planAnalysis}</p>
-            <p>{brand.costEfficiencySummary}</p>
+            <RichText label="套餐与性价比分析" content={brand.planAnalysis} hasSources={hasSources} />
+            <RichText content={brand.costEfficiencySummary} hasSources={hasSources} />
           </section>
 
           <!-- 08. 优惠码及购买规则 -->
           <section id="promo" class="card doc-section">
             <h2>08. 优惠码及购买规则</h2>
-            <div class="detail-promo-box">
+            <div class="detail-promo-box" style="margin-bottom: 14px;">
               {brand.promoInfo.code ? (
                 <div class="detail-promo-row">
                   <div>
@@ -318,8 +321,8 @@ const brandSchemas = [
                 <li><strong>核验提示：</strong>{brand.promoInfo.note}</li>
               </ul>
             </div>
-            <p style="margin-top: 12px;"><strong>支付方式：</strong>{brand.paymentSummary}</p>
-            <p><strong>退款与售后规则：</strong>{brand.refundPolicy} {brand.supportNote}</p>
+            <RichText label="支付方式" content={brand.paymentSummary} hasSources={hasSources} />
+            <RichText label="退款与售后规则" content={`${brand.refundPolicy} ${brand.supportNote}`.trim()} hasSources={hasSources} />
           </section>
 
           <!-- 09. 节点测速与网络状态 -->
@@ -334,42 +337,42 @@ const brandSchemas = [
                 {brand.speedtestInfo.note}
               </div>
             </div>
-            <p><strong>外部历史性能记录：</strong>{brand.performanceSummary}</p>
-            <p><strong>晚高峰与稳定性说明：</strong>{brand.peakHoursSummary}</p>
+            <RichText label="外部历史性能记录" content={brand.performanceSummary} hasSources={hasSources} />
+            <RichText label="晚高峰与稳定性说明" content={brand.peakHoursSummary} hasSources={hasSources} />
           </section>
 
           <!-- 10. 应用场景及适合人群 -->
           <section id="scenarios" class="card doc-section">
             <h2>10. 应用场景及适合人群</h2>
-            <p><strong>流媒体支持边界：</strong>{brand.streamingSummary}</p>
-            <p><strong>AI 平台使用条件：</strong>{brand.aiSummary}</p>
-            <p><strong>游戏与大流量下载：</strong>{brand.gamingSummary}</p>
-            <p><strong>适合人群：</strong>{brand.suitableFor}</p>
-            <p><strong>不适合人群：</strong>{brand.notSuitableFor}</p>
+            <RichText label="流媒体支持边界" content={brand.streamingSummary} hasSources={hasSources} />
+            <RichText label="AI 平台使用条件" content={brand.aiSummary} hasSources={hasSources} />
+            <RichText label="游戏与大流量下载" content={brand.gamingSummary} hasSources={hasSources} />
+            <RichText label="适合人群" content={brand.suitableFor} hasSources={hasSources} />
+            <RichText label="不适合人群" content={brand.notSuitableFor} hasSources={hasSources} />
           </section>
 
           <!-- 11. 客户端及设备兼容 -->
           <section id="clients" class="card doc-section">
             <h2>11. 客户端及设备兼容</h2>
-            <p><strong>第三方客户端与订阅：</strong>{brand.clientCompatSummary}</p>
+            <RichText label="第三方客户端与订阅" content={brand.clientCompatSummary} hasSources={hasSources} />
             {brand.brandId === 'lingdong' && (
               <div class="notice-box" style="margin: 12px 0;">
                 <strong>灵动云 Clash 与第三方订阅统一说明：</strong>关于 Clash、Clash Meta 及第三方订阅的最新服务情报（含适用套餐、申请条件与配置格式），请统一通过灵动云官方客服渠道咨询最新情报。
               </div>
             )}
-            <p><strong>官方客户端与设备限制：</strong>{brand.officialClientSummary} {brand.deviceLimitSummary}</p>
+            <RichText label="官方客户端与设备限制" content={`${brand.officialClientSummary}\n\n${brand.deviceLimitSummary}`.trim()} hasSources={hasSources} />
           </section>
 
           <!-- 12. 常见问题与购买建议 -->
           <section id="faq" class="card doc-section">
             <h2>12. {brand.name} 常见问题与购买建议</h2>
-            <p><strong>综合购买建议：</strong>{brand.overallAdvice}</p>
-            <p><strong>用户评价边界：</strong>{brand.reviewsNote}</p>
+            <RichText label="综合购买建议" content={brand.overallAdvice} hasSources={hasSources} />
+            <RichText label="用户评价边界" content={brand.reviewsNote} hasSources={hasSources} />
             <div class="faq-list" style="margin-top: 14px;">
               {brand.faqs.map((item, idx) => (
                 <details class="faq-item" open={idx < 2}>
                   <summary>{item.question}</summary>
-                  <div class="faq-answer">{item.answer}</div>
+                  <div class="faq-answer" set:html={renderRichMarkdown(item.answer, hasSources)} />
                 </details>
               ))}
             </div>
@@ -550,7 +553,7 @@ const brandSchemas = [
   }
   .detail-price-val {
     font-size: 1.75rem;
-    font-weight: 800;
+    font-weight: var(--fw-bold);
     line-height: 1.15;
     margin-top: 2px;
   }
@@ -630,7 +633,7 @@ const brandSchemas = [
     border-radius: 999px;
     background: #DCFCE7;
     color: #15803D;
-    font-weight: 800;
+    font-weight: var(--fw-bold);
     font-size: 0.74rem;
     display: inline-flex;
     align-items: center;
@@ -662,7 +665,7 @@ const brandSchemas = [
   }
   .detail-promo-code {
     margin-left: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 1rem;
     font-weight: 700;
     color: #6B3F00;
@@ -706,7 +709,7 @@ const brandSchemas = [
   }
   .toc-title {
     font-size: 0.9rem;
-    font-weight: 800;
+    font-weight: var(--fw-bold);
     color: var(--ink-title);
     margin-bottom: 10px;
   }

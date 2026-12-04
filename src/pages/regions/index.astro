@@ -1,6 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
 import CloudNetworkSvg from '../../components/CloudNetworkSvg.astro';
+import RichText from '../../components/RichText.astro';
 import { getAllBrands } from '../../data/catalog';
 
 const brandsWithRegionEvidence = getAllBrands().filter(
@@ -28,7 +29,7 @@ const brandsWithRegionEvidence = getAllBrands().filter(
       <span class="eyebrow">全球节点与地区研究</span>
       <h1>云机场全球节点与地区网络研究</h1>
       <p class="section-desc" style="margin-bottom: 24px;">
-        节点地区的命名并不等同于物理服务器位置或原生住宅 IP 归属。本页面整理常见地区节点的网络特性、核对方法以及 18 家品牌档案中的历史节点证据边界。
+        节点地区的命名并不等同于物理服务器位置或原生住宅 IP 归属。本页面整理常见地区节点的网络特性、核对方法以及 34 家品牌档案中的历史节点证据边界。
       </p>
 
       <div class="card" style="margin-bottom: 28px;">
@@ -87,7 +88,7 @@ const brandsWithRegionEvidence = getAllBrands().filter(
             {brandsWithRegionEvidence.map((b) => (
               <tr>
                 <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
-                <td>{b.regionsSummary}</td>
+                <td><RichText content={b.regionsSummary.replace(/来源：(?:\[S\d+\])+[。.]?/g, '')} hasSources={false} /></td>
                 <td><a href={`/brands/${b.slug}/#network`}>查看证据边界</a></td>
               </tr>
             ))}
